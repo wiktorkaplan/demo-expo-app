@@ -4,9 +4,9 @@
 
 - Branch: `chore/00-infrastructure`
 - Branch bazowy: `feature/autofixer-mvp`
-- Commity: w momencie pisania tego pliku `git log --oneline feature/autofixer-mvp..HEAD` pokazał jeden commit: `c690fcf chore(infra): add prettier check script`. Commit tego pliku ma temat `docs(handoff): record infrastructure verification`. Jego SHA nie da się wpisać przed commitem; po zapisie źródłem jest `git log --oneline feature/autofixer-mvp..HEAD`.
-- PR: brak
-- Status PR: czeka na akceptację
+- Commity: `c690fcf chore(infra): add prettier check script`, `b1c8bd6 docs(handoff): record infrastructure verification`. Ten zapis URL powstaje kolejnym commitem na tym samym branchu.
+- PR: https://github.com/wiktorkaplan/autofixer-app/pull/1
+- Status PR: open
 - SHA merge commita: brak
 
 ## Completed
@@ -16,7 +16,7 @@
 - Krok 3. Symulator — done. `npm run start:mcp -- --ios` wystartował jeden serwer Metro na `http://localhost:8081` i otworzył Expo Go na lokalnym iPhone 17. Po starcie odświeżenie listy narzędzi pokazało `automation_take_screenshot`, `automation_tap`, `automation_find_view`, `open_devtools` i `collect_app_logs`. Screenshot i tap poszły z `projectRoot` worktree etapu, bez `simulatorSessionId`. `open_devtools` otworzył React Native DevTools.
 - Krok 4. Baseline jakości — done. Lint, Prettier i typecheck mają końcowy kod 0. `npm test` nie istnieje.
 - Krok 5. Handoff — done. Ten plik.
-- Krok 6. Commit i PR — commit skryptu done. Commit handoffu jest zapisem tego pliku. PR nie powstał, bo nie ma remote.
+- Krok 6. Commit i PR — done. PR https://github.com/wiktorkaplan/autofixer-app/pull/1 jest open do `feature/autofixer-mvp`. Merge nie został wykonany.
 
 ## Files changed
 
@@ -71,7 +71,7 @@ Ekran na lokalnym iOS Simulatorze (iPhone 17, Expo Go): jasne tło, nagłówek `
 
 ## Known issues
 
-Wszystko z briefu etapu 0, co da się sprawdzić bez remote, działa. PR nie powstał, bo `git remote -v` jest puste. `gh` jest zalogowane na konto `wiktorkaplan`, ale bez remote nie ma dokąd wypchnąć brancha. Etap 1 nie startuje, dopóki commity tego etapu nie są na `feature/autofixer-mvp`.
+Brief etapu 0 jest spełniony. PR jest otwarty i niescalony. Etap 1 nie startuje, dopóki commity tego etapu nie są na `feature/autofixer-mvp`.
 
 `npm test` nie istnieje. Skrypt dojdzie w etapie 1.
 
@@ -85,10 +85,10 @@ Polecenie użytkownika wskazywało worktree `feature/autofixer-mvp`. Taki worktr
 
 ## Notatki dla kolejnego agenta
 
-- Repo: handoff leży na `chore/00-infrastructure` w `.worktrees/chore/00-infrastructure`. Katalog główny został na `master` i nie ma remote. Gałąź stabilna sprawdzona w tej sesji to `master`. `main` nie istnieje. `git remote -v` puste. `gh auth status` pokazuje zalogowane konto `wiktorkaplan`, ale bez remote PR nie powstał.
-- Scalenie: status `czeka na akceptację`. Commity tego etapu nie są na `feature/autofixer-mvp`. Ta gałąź nadal jest na `d3ee2a2` (`Initial commit`). SHA merge: brak. Następny etap nie startuje, dopóki tych commitów tam nie ma. Nie scalaj sam.
+- Repo: handoff leży na `chore/00-infrastructure` w `.worktrees/chore/00-infrastructure`. Katalog główny został na `master`. Gałąź stabilna to `master`. `main` nie istnieje. Remote `origin` to `https://github.com/wiktorkaplan/autofixer-app.git`. `gh` jest zalogowane na konto `wiktorkaplan`.
+- Scalenie: PR https://github.com/wiktorkaplan/autofixer-app/pull/1 ma status `open`. `feature/autofixer-mvp` na remote jest na `d3ee2a2` (`Initial commit`) i nie zawiera commitów etapu. SHA merge: brak. Następny etap nie startuje, dopóki tych commitów tam nie ma. Nie scalaj sam.
 - `expo` 58.1.3, `expo-mcp` 0.2.4. `start:mcp` nie zmieniaj i nie instaluj `expo-mcp` drugi raz.
 - Lokalne narzędzia MCP wracają dopiero po `npm run start:mcp` i odświeżeniu listy narzędzi. Przed startem serwera nie było `open_devtools` ani `collect_app_logs`.
 - Konto CLI to `wiktorkaplan`. Osobnego pola z nazwą konta MCP narzędzia nie zwróciły. Tunel lokalny działał bez błędu autoryzacji.
-- Zostało: po akceptacji użytkownika lokalny merge albo, gdy pojawi się remote, push `feature/autofixer-mvp` bez commitów etapu, push tego brancha i PR do `feature/autofixer-mvp`. Nie rób force push. PR końcowy do `master` jest dopiero po etapie 4.
+- Zostało: akceptacja i merge PR etapu 0 do `feature/autofixer-mvp`. Nie rób force push. PR końcowy do `master` jest dopiero po etapie 4.
 - Nie przebudowuj `start:mcp`, konfiguracji ESLint ani Prettiera. Nie ruszaj `.gitignore`: `.worktrees/` jest ignorowane od `Initial commit`.
