@@ -6,16 +6,22 @@ export function useReduceMotion(): boolean {
 
   useEffect(() => {
     let active = true;
+    let sawChange = false;
 
-    void AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
-      if (active) {
-        setReduceMotion(enabled);
-      }
-    });
+    void AccessibilityInfo.isReduceMotionEnabled()
+      .then((enabled) => {
+        if (active && !sawChange) {
+          setReduceMotion(enabled);
+        }
+      })
+      .catch(() => {
+        // Keep the default when the platform cannot report the setting.
+      });
 
     const subscription = AccessibilityInfo.addEventListener(
       'reduceMotionChanged',
       (enabled) => {
+        sawChange = true;
         setReduceMotion(enabled);
       },
     );

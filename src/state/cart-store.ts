@@ -39,10 +39,9 @@ export const useCartStore = create<CartStore>()(
       merge: (persistedState, currentState) => ({
         ...currentState,
         lines: readPersistedLines(persistedState),
+        // Set here, not with setState: persist writes storage on setState and would replace a failed read with the empty initial state.
+        hasHydrated: true,
       }),
-      onRehydrateStorage: () => () => {
-        useCartStore.setState({ hasHydrated: true });
-      },
     },
   ),
 );

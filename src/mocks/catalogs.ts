@@ -221,7 +221,7 @@ function buildProducts(catalogId: string, catalogIndex: number): Product[] {
         articleNumber: `AF-${catalogIndex}-${productNumber}`,
         ean: `${catalogIndex}${String(productNumber).padStart(12, '0')}`,
         imageUrls,
-        features: PRODUCT_FEATURES,
+        features: [PRODUCT_FEATURES[0], PRODUCT_FEATURES[1]],
         specs: base.specs.map((spec) => ({
           label: spec.label,
           value: variantSpecValue(spec.value, variantIndex),

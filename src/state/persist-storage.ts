@@ -3,9 +3,9 @@ import { Platform } from 'react-native';
 import { createJSONStorage, type StateStorage } from 'zustand/middleware';
 
 const serverStorage: StateStorage = {
-  getItem: () => null,
-  setItem: () => undefined,
-  removeItem: () => undefined,
+  getItem: () => Promise.resolve(null),
+  setItem: () => Promise.resolve(),
+  removeItem: () => Promise.resolve(),
 };
 
 export function createPersistStorage() {

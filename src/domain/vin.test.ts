@@ -53,4 +53,10 @@ describe('getVinInputState', () => {
       status: 'incomplete',
     });
   });
+
+  it('does not treat a VIN longer than 17 characters as valid', () => {
+    expect(getVinInputState(`${fullVin}A`, [])).toEqual({
+      status: 'incomplete',
+    });
+  });
 });

@@ -147,10 +147,9 @@ export const useGarageStore = create<GarageStore>()(
           ...currentState,
           cars: persisted.cars,
           selection: persisted.selection,
+          // Set here, not with setState: persist writes storage on setState and would replace a failed read with the empty initial state.
+          hasHydrated: true,
         };
-      },
-      onRehydrateStorage: () => () => {
-        useGarageStore.setState({ hasHydrated: true });
       },
     },
   ),

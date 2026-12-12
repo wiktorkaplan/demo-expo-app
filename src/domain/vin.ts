@@ -20,7 +20,7 @@ export function getVinInputState(
     }
   }
 
-  if (value.length < 17) {
+  if (value.length !== 17) {
     return { status: 'incomplete' };
   }
 
