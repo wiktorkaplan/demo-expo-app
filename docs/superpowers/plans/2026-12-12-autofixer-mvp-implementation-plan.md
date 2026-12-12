@@ -665,23 +665,23 @@ type AppBottomSheetProps = {
 
 ## 8. Etapy
 
-| Etap                    | Brief                                                   | Wynik, który da się zobaczyć                                                     |
-| ----------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Etap                    | Brief                                                   | Wynik, który da się zobaczyć                                                           |
+| ----------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | 0. Infrastruktura       | `docs/superpowers/plans/phases/00-infrastructure.md`    | Bramka jakości działa. iOS Simulator i lokalne Expo MCP robią screenshot oraz DevTools |
-| 1. Fundament            | `docs/superpowers/plans/phases/01-foundation.md`        | Aplikacja wstaje na pięciu zakładkach. Testy domeny przechodzą. Store’y istnieją |
-| 2. Home, Szukaj, Koszyk | `docs/superpowers/plans/phases/02-home-search-cart.md`  | Oferta ogólna, karty, sheet produktu, filtr, koszyk, toast host                  |
-| 3. Garaż                | `docs/superpowers/plans/phases/03-garage.md`            | Drawer VIN, zapis, zmiana katalogu, placeholdery                                 |
-| 4. Artykuły i demo      | `docs/superpowers/plans/phases/04-articles-and-demo.md` | WebView, powrót na górę, README                                                  |
+| 1. Fundament            | `docs/superpowers/plans/phases/01-foundation.md`        | Aplikacja wstaje na pięciu zakładkach. Testy domeny przechodzą. Store’y istnieją       |
+| 2. Home, Szukaj, Koszyk | `docs/superpowers/plans/phases/02-home-search-cart.md`  | Oferta ogólna, karty, sheet produktu, filtr, koszyk, toast host                        |
+| 3. Garaż                | `docs/superpowers/plans/phases/03-garage.md`            | Drawer VIN, zapis, zmiana katalogu, placeholdery                                       |
+| 4. Artykuły i demo      | `docs/superpowers/plans/phases/04-articles-and-demo.md` | WebView, powrót na górę, README                                                        |
 
 ### Branch etapu
 
-| Etap | Branch | Od czego startuje | Dokąd idzie PR |
-| --- | --- | --- | --- |
-| 0 | `chore/00-infrastructure` | `feature/autofixer-mvp`, utworzony z gałęzi stabilnej, jeśli go jeszcze nie ma | `feature/autofixer-mvp` |
-| 1 | `feat/01-foundation` | `feature/autofixer-mvp` po scaleniu PR etapu 0 | `feature/autofixer-mvp` |
-| 2 | `feat/02-home-search-cart` | `feature/autofixer-mvp` po scaleniu PR etapu 1 | `feature/autofixer-mvp` |
-| 3 | `feat/03-garage` | `feature/autofixer-mvp` po scaleniu PR etapu 2 | `feature/autofixer-mvp` |
-| 4 | `feat/04-articles-and-demo` | `feature/autofixer-mvp` po scaleniu PR etapu 3 | `feature/autofixer-mvp`. PR końcowy do gałęzi stabilnej dopiero po scaleniu tego PR |
+| Etap | Branch                      | Od czego startuje                                                              | Dokąd idzie PR                                                                      |
+| ---- | --------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| 0    | `chore/00-infrastructure`   | `feature/autofixer-mvp`, utworzony z gałęzi stabilnej, jeśli go jeszcze nie ma | `feature/autofixer-mvp`                                                             |
+| 1    | `feat/01-foundation`        | `feature/autofixer-mvp` po scaleniu PR etapu 0                                 | `feature/autofixer-mvp`                                                             |
+| 2    | `feat/02-home-search-cart`  | `feature/autofixer-mvp` po scaleniu PR etapu 1                                 | `feature/autofixer-mvp`                                                             |
+| 3    | `feat/03-garage`            | `feature/autofixer-mvp` po scaleniu PR etapu 2                                 | `feature/autofixer-mvp`                                                             |
+| 4    | `feat/04-articles-and-demo` | `feature/autofixer-mvp` po scaleniu PR etapu 3                                 | `feature/autofixer-mvp`. PR końcowy do gałęzi stabilnej dopiero po scaleniu tego PR |
 
 Nazwy są po angielsku, w kebab-case, z numerem etapu. Szczegóły, blokery i worktree: sekcja 12. Kolejny etap nie startuje, dopóki commity poprzedniego nie są na `feature/autofixer-mvp`.
 
@@ -714,12 +714,12 @@ Po etapie 4 bramka jakości jest zielona, a scenariusz z README został przejrza
 
 Komendy są już w `package.json`, poza `format:check` i `test`. Używaj ich. Nie dodawaj drugiego lintera, drugiego formattera ani konfiguracji MCP obok oficjalnego serwera Expo.
 
-| Check | Komenda |
-| --- | --- |
-| ESLint | `npm run lint` |
-| Prettier | `npm run format:check` |
-| TypeScript | `npm run typecheck` |
-| Tests | `npm test` |
+| Check      | Komenda                |
+| ---------- | ---------------------- |
+| ESLint     | `npm run lint`         |
+| Prettier   | `npm run format:check` |
+| TypeScript | `npm run typecheck`    |
+| Tests      | `npm test`             |
 
 Kolejność po każdym ukończonym zadaniu: lint, Prettier, typecheck, testy, a dla UI jeszcze Expo MCP. Gdy którykolwiek check zwróci kod inny niż 0, zatrzymaj się. Nie zaczynaj następnego zadania. Napraw przyczynę i powtórz cały zestaw. Nie oznaczaj PASS bez uruchomionej komendy i jej kodu wyjścia. Nie wyłączaj reguł ESLint, nie dodawaj `@ts-ignore` i nie usuwaj testu po to, żeby check przeszedł.
 
@@ -737,22 +737,22 @@ Po starcie albo zatrzymaniu serwera odśwież połączenie MCP. Gdy narzędzia l
 
 Dla interakcji dawaj stabilne `testID`. Jeden identyfikator na jedną rolę, bez losowych sufiksów:
 
-| testID | Element |
-| --- | --- |
-| `tab-home`, `tab-search`, `tab-cart`, `tab-assistant`, `tab-profile` | zakładki |
-| `home-empty-garage-banner`, `home-car-select`, `home-search-input` | header Home |
-| `product-card-{id}`, `product-add-{id}`, `product-increment-{id}`, `product-decrement-{id}` | karta |
-| `product-sheet`, `product-sheet-gallery` | sheet produktu |
-| `category-card-{id}`, `categories-toggle` | kategorie |
-| `assistant-banner` | banner |
-| `article-card-{listKey}`, `article-sheet`, `article-retry`, `back-to-top` | artykuły |
-| `search-input`, `search-filter-remove` | Szukaj |
-| `cart-row-{productId}` | Koszyk |
-| `garage-drawer`, `garage-close`, `garage-add`, `garage-all-cars` | drawer |
-| `car-row-{id}`, `car-expand-{id}`, `car-choose-{id}`, `car-delete-{id}` | wiersz auta |
-| `vin-input`, `vin-back`, `vin-submit` | VIN |
-| `delete-car-cancel`, `delete-car-confirm` | potwierdzenie |
-| `toast` | toast |
+| testID                                                                                      | Element        |
+| ------------------------------------------------------------------------------------------- | -------------- |
+| `tab-home`, `tab-search`, `tab-cart`, `tab-assistant`, `tab-profile`                        | zakładki       |
+| `home-empty-garage-banner`, `home-car-select`, `home-search-input`                          | header Home    |
+| `product-card-{id}`, `product-add-{id}`, `product-increment-{id}`, `product-decrement-{id}` | karta          |
+| `product-sheet`, `product-sheet-gallery`                                                    | sheet produktu |
+| `category-card-{id}`, `categories-toggle`                                                   | kategorie      |
+| `assistant-banner`                                                                          | banner         |
+| `article-card-{listKey}`, `article-sheet`, `article-retry`, `back-to-top`                   | artykuły       |
+| `search-input`, `search-filter-remove`                                                      | Szukaj         |
+| `cart-row-{productId}`                                                                      | Koszyk         |
+| `garage-drawer`, `garage-close`, `garage-add`, `garage-all-cars`                            | drawer         |
+| `car-row-{id}`, `car-expand-{id}`, `car-choose-{id}`, `car-delete-{id}`                     | wiersz auta    |
+| `vin-input`, `vin-back`, `vin-submit`                                                       | VIN            |
+| `delete-car-cancel`, `delete-car-confirm`                                                   | potwierdzenie  |
+| `toast`                                                                                     | toast          |
 
 Drawer zamykaj gestem przez `automation_scroll` w prawo i przyciskiem `garage-close`. Sheet zamykaj przewinięciem w dół. Header: scroll w dół i w górę, po każdym screenshot. Screenshot pokazuje wygląd. Osobno sprawdź, że tapnięcie `testID` zmieniło stan. Gdy narzędzie nie umie wykonać gestu, napisz to w raporcie i nie oznaczaj gestu jako sprawdzonego.
 
@@ -762,12 +762,12 @@ Gdy UI jest złe, użyj `open_devtools` i `collect_app_logs`, popraw kod i powt�
 
 W opisie zakończonego zadania i w handoffie etapu:
 
-| Check | Status |
-| --- | --- |
-| ESLint | PASS / FAIL |
-| Prettier | PASS / FAIL |
-| TypeScript | PASS / FAIL |
-| Tests | PASS / FAIL |
+| Check                    | Status            |
+| ------------------------ | ----------------- |
+| ESLint                   | PASS / FAIL       |
+| Prettier                 | PASS / FAIL       |
+| TypeScript               | PASS / FAIL       |
+| Tests                    | PASS / FAIL       |
 | Expo MCP UI verification | PASS / FAIL / N/A |
 
 `N/A` jest tylko dla zadania bez zmiany interfejsu. Zadanie UI nie dostaje `N/A`.
