@@ -61,60 +61,87 @@ export function HomeHeader({ animatedStyle, onHeight }: HomeHeaderProps) {
           gap: tokens.space.x12,
         }}
       >
-        <AutofixerLogo />
+        <View style={{ flexShrink: 0, justifyContent: 'center' }}>
+          <AutofixerLogo />
+        </View>
         {showGarageControl ? (
-          <Pressable
-            accessibilityRole="button"
-            testID="home-car-select"
-            onPress={openDrawer}
+          <View
             style={{
-              maxWidth: '58%',
-              minHeight: 36,
-              flexShrink: 1,
-              justifyContent: 'center',
-              borderWidth: 1,
-              borderColor: tokens.colors.textOnNavySoft,
-              borderRadius: tokens.radius.headerChip,
-              backgroundColor: 'transparent',
-              paddingHorizontal: tokens.space.x12,
-              paddingVertical: tokens.space.x4,
+              flex: 1,
+              minWidth: 0,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
             }}
           >
-            {selectedCar ? (
-              <>
-                <Text
-                  numberOfLines={1}
-                  style={{
-                    color: tokens.colors.textOnNavy,
-                    fontSize: 12,
-                    fontWeight: '500',
-                  }}
-                >
-                  {selectedCar.brand} {selectedCar.model}
-                </Text>
-                <Text
-                  style={{
-                    color: tokens.colors.textOnNavySoft,
-                    fontSize: 11,
-                    fontWeight: '400',
-                  }}
-                >
-                  {selectedCar.year}
-                </Text>
-              </>
-            ) : (
-              <Text
-                numberOfLines={1}
+            <Pressable
+              accessibilityRole="button"
+              testID="home-car-select"
+              onPress={openDrawer}
+              style={({ pressed }) => ({
+                flexGrow: 0,
+                flexShrink: 1,
+                minWidth: 0,
+                minHeight: 44,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: tokens.space.x8,
+                borderRadius: tokens.radius.control,
+                backgroundColor: pressed
+                  ? tokens.colors.orangePress
+                  : tokens.colors.orange,
+                paddingHorizontal: tokens.space.x12,
+                paddingVertical: tokens.space.x8,
+              })}
+            >
+              <Car color={tokens.colors.surface} size={18} />
+              <View
                 style={{
-                  color: tokens.colors.textOnNavy,
-                  fontSize: 12,
-                  fontWeight: '500',
+                  flexGrow: 0,
+                  flexShrink: 1,
+                  minWidth: 0,
+                  justifyContent: 'center',
                 }}
               >
-                {pl.home.allCars}
-              </Text>
-            )}
-          </Pressable>
+                {selectedCar ? (
+                  <>
+                    <Text
+                      numberOfLines={2}
+                      style={{
+                        color: tokens.colors.surface,
+                        fontSize: 14,
+                        fontWeight: '700',
+                      }}
+                    >
+                      {selectedCar.brand} {selectedCar.model}
+                    </Text>
+                    <Text
+                      style={{
+                        color: tokens.colors.onOrangeMuted,
+                        fontSize: 12,
+                        fontWeight: '600',
+                      }}
+                    >
+                      {selectedCar.year}
+                    </Text>
+                  </>
+                ) : (
+                  <Text
+                    numberOfLines={2}
+                    style={{
+                      color: tokens.colors.surface,
+                      fontSize: 14,
+                      fontWeight: '700',
+                    }}
+                  >
+                    {pl.home.allCars}
+                  </Text>
+                )}
+              </View>
+              <ChevronRight color={tokens.colors.surface} size={18} />
+            </Pressable>
+          </View>
         ) : null}
       </View>
       {showEmptyBanner ? (

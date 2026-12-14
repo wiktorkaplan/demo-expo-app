@@ -20,11 +20,14 @@ describe('catalog contents', () => {
     expect(general.articles).toHaveLength(8);
   });
 
-  it('keeps the shop gross price and gives BMW its own product id', () => {
+  it('keeps the shop gross price and gives each car a different first product', () => {
     expect(general.products[0].id).not.toBe(bmw.products[0].id);
     expect(general.products[0].price).toBe(133.7);
-    expect(bmw.products[0].price).toBe(general.products[0].price);
     expect(general.products[0].manufacturer).toBe('MAXGEAR');
+    expect(bmw.products[0].name).not.toBe(general.products[0].name);
+    expect(bmw.products[0].imageUrls[0]).not.toBe(
+      general.products[0].imageUrls[0],
+    );
   });
 
   it('uses the shop photo for every frame of the sheet', () => {

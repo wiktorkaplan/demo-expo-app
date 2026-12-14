@@ -6,17 +6,20 @@ type IconButtonProps = {
   icon: ReactNode;
   accessibilityLabel: string;
   onPress: () => void;
+  testID?: string;
 };
 
 export function IconButton({
   icon,
   accessibilityLabel,
   onPress,
+  testID,
 }: IconButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      testID={testID}
       onPress={onPress}
       style={({ pressed }) => ({
         width: 48,
