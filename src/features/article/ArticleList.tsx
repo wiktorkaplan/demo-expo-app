@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
+import { ChevronRight } from 'lucide-react-native';
 import type { ArticleListItem } from '@/domain/types';
 import { pl } from '@/services/i18n';
 import * as tokens from '@/theme/tokens';
@@ -16,7 +17,7 @@ export function ArticleList({ articles, onOpen }: ArticleListProps) {
         <Pressable
           key={article.listKey}
           accessibilityRole="button"
-          accessibilityLabel={article.title}
+          accessibilityLabel={`${article.title}. ${pl.home.readMore}`}
           testID={`article-card-${article.listKey}`}
           onPress={() => {
             onOpen(article.id);
@@ -59,18 +60,15 @@ export function ArticleList({ articles, onOpen }: ArticleListProps) {
             >
               {article.excerpt}
             </Text>
-            <Text
-              style={[
-                tokens.type.caption,
-                {
-                  color: tokens.colors.orange,
-                  fontWeight: '600',
-                  marginTop: tokens.space.x8,
-                },
-              ]}
+            <View
+              accessible={false}
+              style={{
+                marginTop: tokens.space.x8,
+                alignItems: 'flex-end',
+              }}
             >
-              {pl.home.readMore}
-            </Text>
+              <ChevronRight color={tokens.colors.orange} size={18} />
+            </View>
           </View>
         </Pressable>
       ))}

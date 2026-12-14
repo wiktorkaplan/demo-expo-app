@@ -1,5 +1,4 @@
 import type { Article, Catalog, Category, Product } from '@/domain/types';
-import { vehicleTemplates } from './vehicles';
 
 const CATALOG_IDS = [
   'general',
@@ -351,14 +350,7 @@ function buildCategories(): Category[] {
 }
 
 function buildArticles(catalogId: string): Article[] {
-  const vehicle = vehicleTemplates.find(
-    (template) => template.catalogId === catalogId,
-  );
-
-  return ARTICLE_TITLES.map((baseTitle, index) => {
-    const title = vehicle
-      ? `${baseTitle} — ${vehicle.brand} ${vehicle.model}`
-      : baseTitle;
+  return ARTICLE_TITLES.map((title, index) => {
     const id = `${catalogId}-article-${index + 1}`;
     const excerpt = `W warsztacie warto wiedzieć: ${title}.`;
     const imageUrl = catalogPhoto(id);
