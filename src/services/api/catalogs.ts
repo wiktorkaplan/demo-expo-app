@@ -310,20 +310,40 @@ const CATALOG_PRODUCTS = duplicateProducts(
   CATALOG_PRODUCT_COUNT,
 );
 
+const CAR_CATALOG_SHIFT: Record<string, number> = {
+  'bmw-3': 2,
+  'vw-golf': 5,
+  'toyota-corolla': 8,
+  'audi-a4': 11,
+};
+
 function buildProducts(catalogId: string): Product[] {
-  return CATALOG_PRODUCTS.map((product, index) => ({
-    id: `${catalogId}-p-${index + 1}`,
-    name: product.name,
-    manufacturer: product.manufacturer,
-    price: product.price,
-    articleNumber: product.articleNumber,
-    ean: product.ean,
-    imageUrls: [product.imageUrl, product.imageUrl, product.imageUrl],
-    features: [product.features[0], product.features[1]],
-    specs: product.specs.map((spec) => ({ ...spec })),
-    condition: 'Nowy',
-    internalNumber: product.internalNumber,
-  }));
+  const shift = CAR_CATALOG_SHIFT[catalogId] ?? 0;
+  const products =
+    shift === 0
+      ? CATALOG_PRODUCTS
+      : [...CATALOG_PRODUCTS.slice(shift), ...CATALOG_PRODUCTS.slice(0, shift)];
+
+  return products.map((product, index) => {
+    const imageUrl =
+      shift === 0
+        ? product.imageUrl
+        : `https://picsum.photos/seed/autofixer-${catalogId}-${index}/640/480`;
+
+    return {
+      id: `${catalogId}-p-${index + 1}`,
+      name: product.name,
+      manufacturer: product.manufacturer,
+      price: product.price,
+      articleNumber: product.articleNumber,
+      ean: product.ean,
+      imageUrls: [imageUrl, imageUrl, imageUrl],
+      features: [product.features[0], product.features[1]],
+      specs: product.specs.map((spec) => ({ ...spec })),
+      condition: 'Nowy',
+      internalNumber: product.internalNumber,
+    };
+  });
 }
 
 function buildCategories(): Category[] {
@@ -336,10 +356,9 @@ function buildArticles(catalogId: string): Article[] {
   );
 
   return ARTICLE_TITLES.map((baseTitle, index) => {
-    const title =
-      vehicle && index < 4
-        ? `${baseTitle} — ${vehicle.brand} ${vehicle.model}`
-        : baseTitle;
+    const title = vehicle
+      ? `${baseTitle} — ${vehicle.brand} ${vehicle.model}`
+      : baseTitle;
     const id = `${catalogId}-article-${index + 1}`;
     const excerpt = `W warsztacie warto wiedzieć: ${title}.`;
     const imageUrl = catalogPhoto(id);

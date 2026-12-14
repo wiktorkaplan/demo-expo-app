@@ -33,11 +33,15 @@ export const useGarageUiStore = create<GarageUiStore>((set) => ({
   toggleExpanded: (carId) =>
     set((state) => ({
       expandedCarId: state.expandedCarId === carId ? null : carId,
+      // Closing details, or opening another car, drops an in-progress delete question.
+      deleteCandidateId: null,
     })),
   askDelete: (carId) => set({ deleteCandidateId: carId }),
   cancelDelete: () => set({ deleteCandidateId: null }),
   clearExpanded: (carId) =>
     set((state) => ({
       expandedCarId: state.expandedCarId === carId ? null : state.expandedCarId,
+      deleteCandidateId:
+        state.deleteCandidateId === carId ? null : state.deleteCandidateId,
     })),
 }));
