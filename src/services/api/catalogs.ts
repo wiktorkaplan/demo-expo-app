@@ -9,13 +9,6 @@ const CATALOG_IDS = [
   'audi-a4',
 ] as const;
 
-const MANUFACTURERS = ['Bosch', 'TRW', 'Mann', 'Febi', 'NGK', 'Valeo'] as const;
-
-const PRODUCT_FEATURES: [string, string] = [
-  'Montaż bez przeróbek',
-  'Część zamienna',
-];
-
 const DEMO_SENTENCE = 'W tej wersji demonstracyjnej treść jest lokalna.';
 
 const BRAKE_ARTICLE_URL = 'https://pl.wikipedia.org/wiki/Hamulec';
@@ -23,136 +16,246 @@ const OIL_ARTICLE_URL = 'https://pl.wikipedia.org/wiki/Olej_silnikowy';
 
 type Spec = { label: string; value: string };
 
-type ProductBase = {
+type ListedProduct = {
   name: string;
+  manufacturer: string;
   price: number;
+  articleNumber: string;
+  ean: string;
+  internalNumber: string;
+  imageUrl: string;
+  features: [string, string];
   specs: Spec[];
 };
 
-const PRODUCT_BASES: ProductBase[] = [
+const LISTED_PRODUCTS: ListedProduct[] = [
   {
-    name: 'Klocki hamulcowe',
-    price: 189.9,
+    name: 'Zacisk hamulca',
+    manufacturer: 'MAXGEAR',
+    price: 133.7,
+    articleNumber: '82-1026',
+    ean: '5903766336527',
+    internalNumber: '1487126',
+    imageUrl: 'https://static.pl.autofixer.com/products/1487126/0.webp',
+    features: ['Tłok 60 mm', 'Oś przednia, z prawej'],
     specs: [
-      { label: 'Wysokość', value: '72 mm' },
-      { label: 'Długość', value: '155 mm' },
-      { label: 'Strona zabudowy', value: 'oś przednia' },
-      { label: 'Grubość', value: '20 mm' },
+      { label: 'Średnica tłoka', value: '60 mm' },
+      { label: 'Strona zabudowy', value: 'Oś przednia, z prawej, przed osią' },
+      { label: 'Typ tarczy hamulcowej', value: 'wentylowany' },
+      {
+        label: 'Typ zacisku hamulca',
+        value: 'Zacisk pływający, 1-tłoczkowy',
+      },
     ],
   },
   {
-    name: 'Tarcze hamulcowe',
-    price: 246.5,
+    name: '2x Zaciski hamulca przód L+P do CITROËN, PEUGEOT, DS DS4 I',
+    manufacturer: 'MAXGEAR',
+    price: 267.4,
+    articleNumber: '',
+    ean: '',
+    internalNumber: '6672',
+    imageUrl: 'https://static.pl.autofixer.com/products/1487126/0.webp',
+    features: ['Oś przednia, prawa i lewa', 'Zacisk pływający'],
     specs: [
-      { label: 'Średnica', value: '288 mm' },
-      { label: 'Grubość', value: '25 mm' },
-      { label: 'Otwory', value: '5' },
+      {
+        label: 'Zestaw zawiera',
+        value: '1x Zacisk hamulca MAXGEAR, 1x Zacisk hamulca MAXGEAR',
+      },
+      { label: 'Producent', value: 'MAXGEAR' },
+      { label: 'Seria', value: 'Standard' },
+      { label: 'Kategoria', value: 'Economy' },
+      { label: 'Maksymalna temperatura robocza', value: '200°C' },
+      { label: 'Zalecana wymiana parami', value: 'Tak' },
+      { label: 'Trwałość', value: 'Niższa niż OE' },
+      { label: 'Styl jazdy', value: 'Spokojny' },
+      {
+        label: 'Certyfikaty',
+        value: 'ISO 9001, IATF 16949, ISO 14001, ECE R90',
+      },
+      { label: 'Średnica tłoka', value: '60 mm' },
+      { label: 'Strona zabudowy', value: 'Oś przednia, prawa i lewa' },
+      { label: 'Typ tarczy hamulcowej', value: 'wentylowany' },
+      {
+        label: 'Typ zacisku hamulca',
+        value: 'Zacisk pływający, 1-tłoczkowy',
+      },
     ],
   },
   {
-    name: 'Filtr oleju',
-    price: 42.99,
+    name: 'Klocki hamulcowe tył',
+    manufacturer: 'BREMBO',
+    price: 72.94,
+    articleNumber: 'P 85 020',
+    ean: '8020584058237',
+    internalNumber: '923974',
+    imageUrl: 'https://static.pl.autofixer.com/products/923974/0.webp',
+    features: ['Szerokość 87 mm', 'Grubość 17 mm'],
     specs: [
-      { label: 'Wysokość', value: '86 mm' },
-      { label: 'Średnica', value: '76 mm' },
-      { label: 'Gwint', value: 'M20' },
+      { label: 'Szerokość', value: '87 mm' },
+      { label: 'Wysokość', value: '53 mm' },
+      { label: 'Styk ostrzegawczy o zużyciu', value: 'bez styku zużycia' },
+      { label: 'Grubość', value: '17 mm' },
+      { label: 'System hamulcowy', value: 'Lucas' },
     ],
   },
   {
-    name: 'Filtr kabinowy',
-    price: 67,
+    name: 'Zestaw naprawczy prowadnic zacisku hamulca tył',
+    manufacturer: 'AUTOFREN SEINSA',
+    price: 27.12,
+    articleNumber: 'D7214C',
+    ean: '8430320209708',
+    internalNumber: '606498',
+    imageUrl: 'https://static.pl.autofixer.com/products/606498/0.webp',
+    features: ['Średnica 8 mm', 'Oś tylna'],
+    specs: [{ label: 'Średnica', value: '8 mm' }],
+  },
+  {
+    name: 'Zestaw naprawczy zacisku hamulca',
+    manufacturer: 'AUTOFREN SEINSA',
+    price: 70.49,
+    articleNumber: 'D4846C',
+    ean: '8430320065236',
+    internalNumber: '488247',
+    imageUrl: 'https://static.pl.autofixer.com/products/488247/0.webp',
+    features: ['Średnica 38 mm', 'Zacisk hamulca'],
+    specs: [{ label: 'Średnica', value: '38 mm' }],
+  },
+  {
+    name: 'Zestaw naprawczy prowadnic zacisku hamulca',
+    manufacturer: 'QUICK BRAKE',
+    price: 24.4,
+    articleNumber: '113-1355X',
+    ean: '5706021067439',
+    internalNumber: '792329',
+    imageUrl: 'https://static.pl.autofixer.com/products/792329/1.webp',
+    features: ['Ilość na oś 2', 'Prowadnice zacisku'],
+    specs: [{ label: 'Ilość na oś', value: '2' }],
+  },
+  {
+    name: '2 x Zestaw prowadnic zacisku hamulca do ABARTH, ALFA ROMEO',
+    manufacturer: 'QUICK BRAKE',
+    price: 48.8,
+    articleNumber: '',
+    ean: '',
+    internalNumber: '64946',
+    imageUrl: 'https://static.pl.autofixer.com/products/64946/0.webp',
+    features: ['2x zestaw tulei prowadzących', 'Ilość na oś 2'],
     specs: [
-      { label: 'Długość', value: '240 mm' },
-      { label: 'Szerokość', value: '210 mm' },
-      { label: 'Wysokość', value: '20 mm' },
+      {
+        label: 'Zestaw zawiera',
+        value: '2x Zestaw tulei prowadzących, zacisk hamulca QUICK BRAKE',
+      },
+      { label: 'Ilość na oś', value: '2' },
     ],
   },
   {
-    name: 'Olej silnikowy 5W-30',
-    price: 159,
-    specs: [
-      { label: 'Lepkość', value: '5W-30' },
-      { label: 'Pojemność', value: '5 l' },
-      { label: 'Specyfikacja', value: 'ACEA C3' },
-    ],
+    name: 'Zestaw naprawczy prowadnic zacisku hamulca przód',
+    manufacturer: 'MAXGEAR',
+    price: 16.96,
+    articleNumber: '49-1363',
+    ean: '5902659752239',
+    internalNumber: '1495077',
+    imageUrl: 'https://static.pl.autofixer.com/products/1495077/0.webp',
+    features: ['Oś przednia', 'Prowadnice zacisku'],
+    specs: [{ label: 'Strona zabudowy', value: 'Oś przednia' }],
   },
   {
-    name: 'Amortyzator',
-    price: 312.5,
-    specs: [
-      { label: 'Oś', value: 'przednia' },
-      { label: 'Rodzaj', value: 'gazowy' },
-      { label: 'Długość', value: '520 mm' },
-    ],
+    name: '2 x Zestaw prowadnic zacisku hamulca do ALFA ROMEO, AUDI, CITROËN',
+    manufacturer: 'MAXGEAR',
+    price: 33.92,
+    articleNumber: '',
+    ean: '',
+    internalNumber: '94899',
+    imageUrl: 'https://static.pl.autofixer.com/products/94899/0.webp',
+    features: ['2 produkty', 'Prowadnice zacisku'],
+    specs: [{ label: 'Zestaw zawiera', value: '2 produkty' }],
   },
   {
-    name: 'Świeca zapłonowa',
-    price: 28.9,
+    name: 'Odpowietrznik hamulca M10x1',
+    manufacturer: 'QUICK BRAKE',
+    price: 1.27,
+    articleNumber: '0039',
+    ean: '5706021008777',
+    internalNumber: '1174315',
+    imageUrl: 'https://static.pl.autofixer.com/products/1174315/1.webp',
+    features: ['Gwint M10x1', '1 sztuka lub opakowanie 5 szt.'],
     specs: [
-      { label: 'Gwint', value: 'M14' },
-      { label: 'Odstęp', value: '0,9 mm' },
-      { label: 'Moment', value: '25 Nm' },
-    ],
-  },
-  {
-    name: 'Akumulator',
-    price: 429,
-    specs: [
-      { label: 'Pojemność', value: '70 Ah' },
-      { label: 'Prąd rozruchowy', value: '680 A' },
-      { label: 'Napięcie', value: '12 V' },
-    ],
-  },
-  {
-    name: 'Pasek wielorowkowy',
-    price: 86.4,
-    specs: [
-      { label: 'Długość', value: '1195 mm' },
-      { label: 'Żebra', value: '6' },
-    ],
-  },
-  {
-    name: 'Pompa wody',
-    price: 274,
-    specs: [
-      { label: 'Średnica', value: '70 mm' },
-      { label: 'Łopatki', value: '8' },
-    ],
-  },
-  {
-    name: 'Wycieraczki przód',
-    price: 54.99,
-    specs: [
-      { label: 'Długość', value: '600 mm' },
-      { label: 'Mocowanie', value: 'hak' },
-    ],
-  },
-  {
-    name: 'Żarówka H7',
-    price: 39.5,
-    specs: [
-      { label: 'Typ', value: 'H7' },
-      { label: 'Moc', value: '55 W' },
-      { label: 'Napięcie', value: '12 V' },
+      { label: 'Gwint', value: 'M10x1' },
+      { label: 'Warianty', value: '1 sztuka, opakowanie 5 szt.' },
     ],
   },
 ];
 
-const CATEGORIES: { id: string; name: string }[] = [
-  { id: 'brakes', name: 'Hamulce' },
-  { id: 'filters', name: 'Filtry' },
-  { id: 'fluids', name: 'Oleje i płyny' },
-  { id: 'suspension', name: 'Zawieszenie' },
-  { id: 'engine', name: 'Silnik' },
-  { id: 'electric', name: 'Elektryka' },
-  { id: 'climate', name: 'Klimatyzacja' },
-  { id: 'exhaust', name: 'Wydech' },
-  { id: 'body', name: 'Nadwozie' },
-  { id: 'lighting', name: 'Oświetlenie' },
-  { id: 'wipers', name: 'Wycieraczki' },
-  { id: 'accessories', name: 'Akcesoria' },
-  { id: 'transmission', name: 'Skrzynia biegów' },
-  { id: 'steering', name: 'Układ kierowniczy' },
+const CATEGORIES: Category[] = [
+  {
+    id: 'brakes',
+    name: 'Hamulce',
+    imageUrl: 'https://static.pl.autofixer.com/icons/categories/hamulce-1.webp',
+  },
+  {
+    id: 'shock-absorbers',
+    name: 'Amortyzatory',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/amortyzatory-zawieszenia-2.webp',
+  },
+  {
+    id: 'suspension',
+    name: 'Zawieszenie',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/zawieszenia-i-amortyzatory-1.webp',
+  },
+  {
+    id: 'fluids',
+    name: 'Oleje płyny i chemia',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/oleje-smary-i-plyny-1.webp',
+  },
+  {
+    id: 'filters',
+    name: 'Filtry',
+    imageUrl: 'https://static.pl.autofixer.com/icons/categories/filtry-1.webp',
+  },
+  {
+    id: 'clutches',
+    name: 'Sprzęgła',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/sprzegla-1.webp',
+  },
+  {
+    id: 'electric',
+    name: 'Elektryka',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/elektryka-1.webp',
+  },
+  {
+    id: 'cooling',
+    name: 'Układ chłodzenia',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/chlodzenie-1.webp',
+  },
+  {
+    id: 'climate',
+    name: 'Klimatyzacja',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/klimatyzacja-i-ogrzewanie-1.webp',
+  },
+  {
+    id: 'engines',
+    name: 'Silniki i osprzęt',
+    imageUrl: 'https://static.pl.autofixer.com/icons/categories/silniki-1.webp',
+  },
+  {
+    id: 'exhaust',
+    name: 'Układ wydechowy',
+    imageUrl: 'https://static.pl.autofixer.com/icons/categories/wydechy-1.webp',
+  },
+  {
+    id: 'body',
+    name: 'Karoseria',
+    imageUrl:
+      'https://static.pl.autofixer.com/icons/categories/karoseria-1.webp',
+  },
 ];
 
 const ARTICLE_TITLES = [
@@ -170,26 +273,6 @@ function catalogPhoto(seed: string): string {
   return `https://picsum.photos/seed/autofixer-${seed}/640/480`;
 }
 
-function variantName(name: string, variantIndex: number): string {
-  if (variantIndex === 1) {
-    return `${name} (przód)`;
-  }
-
-  if (variantIndex === 2) {
-    return `${name} (tył)`;
-  }
-
-  return name;
-}
-
-function variantSpecValue(value: string, variantIndex: number): string {
-  if (variantIndex !== 2) {
-    return value;
-  }
-
-  return value.replace(/przednia/g, 'tylna').replace(/przód/g, 'tył');
-}
-
 function articleDocument(
   title: string,
   excerpt: string,
@@ -198,49 +281,53 @@ function articleDocument(
   return `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><h1>${title}</h1><p>${excerpt}</p><p>${DEMO_SENTENCE}</p><img src="${imageUrl}" alt=""></body></html>`;
 }
 
-function buildProducts(catalogId: string, catalogIndex: number): Product[] {
-  const products: Product[] = [];
+const CATALOG_PRODUCT_COUNT = 50;
 
-  PRODUCT_BASES.forEach((base, baseIndex) => {
-    for (let variantIndex = 0; variantIndex < 3; variantIndex += 1) {
-      const productNumber = baseIndex * 3 + variantIndex + 1;
-      const productIndex = productNumber - 1;
-      const id = `${catalogId}-p-${productNumber}`;
-      const imageUrls: [string, string, string] = [
-        catalogPhoto(`${id}-1`),
-        catalogPhoto(`${id}-2`),
-        catalogPhoto(`${id}-3`),
-      ];
+function duplicateProducts(
+  source: ListedProduct[],
+  total: number,
+): ListedProduct[] {
+  const copies = [...source];
+  let state = 20261214;
 
-      products.push({
-        id,
-        name: variantName(base.name, variantIndex),
-        manufacturer:
-          MANUFACTURERS[(productIndex + catalogIndex) % MANUFACTURERS.length],
-        price: base.price + catalogIndex * 3 + variantIndex * 15,
-        articleNumber: `AF-${catalogIndex}-${productNumber}`,
-        ean: `${catalogIndex}${String(productNumber).padStart(12, '0')}`,
-        imageUrls,
-        features: [PRODUCT_FEATURES[0], PRODUCT_FEATURES[1]],
-        specs: base.specs.map((spec) => ({
-          label: spec.label,
-          value: variantSpecValue(spec.value, variantIndex),
-        })),
-        condition: 'Nowy',
-        internalNumber: `INT-${id}`,
-      });
+  while (copies.length < total) {
+    const pool = [...source];
+    for (let index = pool.length - 1; index > 0; index -= 1) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const swapIndex = state % (index + 1);
+      const current = pool[index];
+      pool[index] = pool[swapIndex];
+      pool[swapIndex] = current;
     }
-  });
+    copies.push(...pool);
+  }
 
-  return products;
+  return copies.slice(0, total);
 }
 
-function buildCategories(catalogId: string): Category[] {
-  return CATEGORIES.map((category) => ({
-    id: category.id,
-    name: category.name,
-    imageUrl: catalogPhoto(`${catalogId}-${category.id}`),
+const CATALOG_PRODUCTS = duplicateProducts(
+  LISTED_PRODUCTS,
+  CATALOG_PRODUCT_COUNT,
+);
+
+function buildProducts(catalogId: string): Product[] {
+  return CATALOG_PRODUCTS.map((product, index) => ({
+    id: `${catalogId}-p-${index + 1}`,
+    name: product.name,
+    manufacturer: product.manufacturer,
+    price: product.price,
+    articleNumber: product.articleNumber,
+    ean: product.ean,
+    imageUrls: [product.imageUrl, product.imageUrl, product.imageUrl],
+    features: [product.features[0], product.features[1]],
+    specs: product.specs.map((spec) => ({ ...spec })),
+    condition: 'Nowy',
+    internalNumber: product.internalNumber,
   }));
+}
+
+function buildCategories(): Category[] {
+  return CATEGORIES.map((category) => ({ ...category }));
 }
 
 function buildArticles(catalogId: string): Article[] {
@@ -270,20 +357,17 @@ function buildArticles(catalogId: string): Article[] {
   });
 }
 
-function buildCatalog(catalogId: string, catalogIndex: number): Catalog {
+function buildCatalog(catalogId: string): Catalog {
   return {
     id: catalogId,
-    products: buildProducts(catalogId, catalogIndex),
-    categories: buildCategories(catalogId),
+    products: buildProducts(catalogId),
+    categories: buildCategories(),
     articles: buildArticles(catalogId),
   };
 }
 
 const catalogs = new Map<string, Catalog>(
-  CATALOG_IDS.map((catalogId, catalogIndex) => [
-    catalogId,
-    buildCatalog(catalogId, catalogIndex),
-  ]),
+  CATALOG_IDS.map((catalogId) => [catalogId, buildCatalog(catalogId)]),
 );
 
 const storedGeneralCatalog = catalogs.get('general');

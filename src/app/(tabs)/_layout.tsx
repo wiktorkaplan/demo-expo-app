@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { Tabs, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import {
   House,
@@ -7,6 +7,7 @@ import {
   Sparkles,
   User,
 } from 'lucide-react-native';
+import { Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { badgeCount } from '@/domain/cart';
 import { pl } from '@/services/i18n';
@@ -15,17 +16,30 @@ import { colors } from '@/theme/tokens';
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const pathname = usePathname();
   const lines = useCartStore((state) => state.lines);
   const count = badgeCount(lines);
 
   return (
     <>
-      <StatusBar style="dark" />
+      <StatusBar style={pathname === '/' ? 'light' : 'dark'} />
       <Tabs
         screenOptions={{
           headerShown: false,
+          tabBarHideOnKeyboard: true,
           tabBarActiveTintColor: colors.navy,
           tabBarInactiveTintColor: colors.textSecondary,
+          tabBarLabel: ({ focused, color, children }) => (
+            <Text
+              style={{
+                color,
+                fontSize: 10,
+                fontWeight: focused ? '700' : '400',
+              }}
+            >
+              {children}
+            </Text>
+          ),
           tabBarStyle: {
             height: 56 + insets.bottom,
             paddingBottom: insets.bottom,
@@ -43,8 +57,12 @@ export default function TabsLayout() {
           options={{
             title: pl.tabs.home,
             tabBarButtonTestID: 'tab-home',
-            tabBarIcon: ({ color, size }) => (
-              <House color={color} size={size} />
+            tabBarIcon: ({ color, size, focused }) => (
+              <House
+                color={color}
+                size={size}
+                strokeWidth={focused ? 2.5 : 2}
+              />
             ),
           }}
         />
@@ -53,8 +71,12 @@ export default function TabsLayout() {
           options={{
             title: pl.tabs.search,
             tabBarButtonTestID: 'tab-search',
-            tabBarIcon: ({ color, size }) => (
-              <Search color={color} size={size} />
+            tabBarIcon: ({ color, size, focused }) => (
+              <Search
+                color={color}
+                size={size}
+                strokeWidth={focused ? 2.5 : 2}
+              />
             ),
           }}
         />
@@ -64,8 +86,12 @@ export default function TabsLayout() {
             title: pl.tabs.cart,
             tabBarButtonTestID: 'tab-cart',
             tabBarBadge: count === 0 ? undefined : count,
-            tabBarIcon: ({ color, size }) => (
-              <ShoppingCart color={color} size={size} />
+            tabBarIcon: ({ color, size, focused }) => (
+              <ShoppingCart
+                color={color}
+                size={size}
+                strokeWidth={focused ? 2.5 : 2}
+              />
             ),
           }}
         />
@@ -74,8 +100,12 @@ export default function TabsLayout() {
           options={{
             title: pl.tabs.assistant,
             tabBarButtonTestID: 'tab-assistant',
-            tabBarIcon: ({ color, size }) => (
-              <Sparkles color={color} size={size} />
+            tabBarIcon: ({ color, size, focused }) => (
+              <Sparkles
+                color={color}
+                size={size}
+                strokeWidth={focused ? 2.5 : 2}
+              />
             ),
           }}
         />
@@ -84,7 +114,9 @@ export default function TabsLayout() {
           options={{
             title: pl.tabs.profile,
             tabBarButtonTestID: 'tab-profile',
-            tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
+            tabBarIcon: ({ color, size, focused }) => (
+              <User color={color} size={size} strokeWidth={focused ? 2.5 : 2} />
+            ),
           }}
         />
       </Tabs>

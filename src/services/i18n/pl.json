@@ -26,6 +26,7 @@
     "placeholder": "Szukaj części",
     "filters": "Wybrane filtry",
     "removeFilter": "Usuń filtr",
+    "clearQuery": "Wyczyść",
     "empty": "W tej wersji nie ma wyników ani podpowiedzi."
   },
   "cart": {

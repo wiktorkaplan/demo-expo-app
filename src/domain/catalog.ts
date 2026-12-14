@@ -9,7 +9,7 @@ import type {
 import { listCatalogs, readCatalog } from '@/services/api';
 
 const PRODUCT_PAGE_SIZE = 8;
-const PRODUCT_TOTAL = 36;
+const PRODUCT_TOTAL = 50;
 const ARTICLE_PAGE_SIZE = 10;
 const ARTICLE_FEED_LENGTH = 120;
 
