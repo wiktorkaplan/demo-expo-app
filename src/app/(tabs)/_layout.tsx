@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { Tabs, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import {
   House,
@@ -15,15 +15,17 @@ import { colors } from '@/theme/tokens';
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const pathname = usePathname();
   const lines = useCartStore((state) => state.lines);
   const count = badgeCount(lines);
 
   return (
     <>
-      <StatusBar style="dark" />
+      <StatusBar style={pathname === '/' ? 'light' : 'dark'} />
       <Tabs
         screenOptions={{
           headerShown: false,
+          tabBarHideOnKeyboard: true,
           tabBarActiveTintColor: colors.navy,
           tabBarInactiveTintColor: colors.textSecondary,
           tabBarStyle: {
