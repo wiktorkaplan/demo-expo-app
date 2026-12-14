@@ -4,9 +4,9 @@
 
 - Branch: `feat/03-garage`
 - Branch bazowy: `feature/autofixer-mvp`
-- Commity: `0ce00b8 feat(garage): add car drawer, VIN form and catalog swap`. Ten plik dochodzi kolejnym commitem na tym samym branchu.
-- PR: brak
-- Status PR: czeka na akceptację
+- Commity: `0ce00b8 feat(garage): add car drawer, VIN form and catalog swap`, `70b798b docs(handoff): record garage verification`
+- PR: https://github.com/wiktorkaplan/autofixer-app/pull/4
+- Status PR: open
 - SHA merge commita: brak
 
 Baza brancha to `feature/autofixer-mvp` na `91f1a3a` (`Merge pull request #3 from wiktorkaplan/feat/02-home-search-cart`).
@@ -19,7 +19,7 @@ Baza brancha to `feature/autofixer-mvp` na `91f1a3a` (`Merge pull request #3 fro
 - Krok 4. Usunięcie — done jako inline confirm w wierszu (bez osobnego `DeleteCarDialog` / `Modal`).
 - Krok 5. Katalog i Back — done. `useDisplayedCatalog` ma 300 ms opóźnienie i unieważnia starszy wybór. Android Back: delete → sheet → VIN → drawer.
 - Krok 6. Weryfikacja — częściowo. Bramka jakości zielona. Świeżej pełnej weryfikacji scenariusza briefu na iOS Simulator w tej sesji zamykającej nie powtórzono.
-- Krok 7. Commit i PR — częściowo. Commit feature jest na `feat/03-garage`. PR jeszcze nie otwarty.
+- Krok 7. Commit i PR — done. Commity na `feat/03-garage`. PR https://github.com/wiktorkaplan/autofixer-app/pull/4 jest open do `feature/autofixer-mvp`. Merge nie został wykonany.
 
 ## Files changed
 
@@ -92,7 +92,7 @@ Expo MCP / pełny scenariusz briefu na iOS Simulator w tej sesji zamykającej: F
 ## Notatki dla kolejnego agenta
 
 - Repo: worktree `.worktrees/feat/03-garage` na `feat/03-garage`. Katalog główny ma zostać na stabilnej gałęzi. Remote istnieje.
-- Scalenie: commity etapu są na `feat/03-garage`, nie na `feature/autofixer-mvp`. PR nie otwarty w momencie zapisu handoffu. Etap 4 nie startuje, dopóki tych commitów nie ma na `feature/autofixer-mvp`.
+- Scalenie: PR https://github.com/wiktorkaplan/autofixer-app/pull/4 jest open. Commity nie są jeszcze na `feature/autofixer-mvp`. Etap 4 nie startuje, dopóki tych commitów tam nie ma.
 - Skończone pliki drawera: `GarageDrawer.tsx`, `GaragePanel.tsx`, `VinForm.tsx`. Nie przebudowuj `HomeScreen` ani `ProductCard` poza oknem artykułów i powrotem na górę (etap 4).
 - `HomeFrame` zostaje prostym `View`; drawer nie wraca do niego bez świadomej decyzji.
 - Zadania: otworzyć PR do `feature/autofixer-mvp`, powtórzyć scenariusz UI na iOS Simulator, potem merge przez użytkownika. Po etapie 4 dopiero PR końcowy do gałęzi stabilnej.
