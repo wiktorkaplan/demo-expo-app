@@ -9,6 +9,7 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import * as SystemUI from 'expo-system-ui';
 import { ToastHost } from '@/components/ui/ToastHost';
+import { ArticleSheet } from '@/features/article/ArticleSheet';
 import { ProductSheet } from '@/features/product/ProductSheet';
 import { useAndroidOverlayBack } from '@/navigation/use-android-overlay-back';
 import { colors } from '@/theme/tokens';
@@ -26,6 +27,7 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerShown: false }} />
             <ToastHost />
             <ProductSheet />
+            <ArticleSheet />
             <OverlayBackHandler />
           </View>
         </BottomSheetModalProvider>
