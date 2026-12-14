@@ -7,7 +7,7 @@ import {
   sanitizeGarage,
 } from '@/domain/garage';
 import type { Car, Selection } from '@/domain/types';
-import { vehicleTemplates } from '@/mocks/vehicles';
+import { vehicleTemplates } from '@/services/api';
 import { createPersistStorage } from '@/state/persist-storage';
 import { useSearchStore } from '@/state/search-store';
 

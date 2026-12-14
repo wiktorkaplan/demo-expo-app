@@ -1,4 +1,4 @@
-import { vehicleTemplates as templates } from '../mocks/vehicles';
+import { vehicleTemplates as templates } from '@/services/api';
 import {
   addCarToGarage,
   carDisplayName,

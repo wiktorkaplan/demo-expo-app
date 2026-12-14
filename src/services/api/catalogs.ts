@@ -1,5 +1,5 @@
 import type { Article, Catalog, Category, Product } from '@/domain/types';
-import { vehicleTemplates } from '@/mocks/vehicles';
+import { vehicleTemplates } from './vehicles';
 
 const CATALOG_IDS = [
   'general',

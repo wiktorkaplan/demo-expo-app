@@ -1,0 +1,77 @@
+{
+  "tabs": {
+    "home": "Home",
+    "search": "Szukaj",
+    "cart": "Koszyk",
+    "assistant": "Asystent",
+    "profile": "Profil"
+  },
+  "home": {
+    "searchPlaceholder": "Szukaj części",
+    "popular": "Najczęściej kupowane",
+    "categories": "Kategorie",
+    "showMore": "Pokaż więcej",
+    "showLess": "Pokaż mniej",
+    "readMore": "Czytaj więcej",
+    "emptyGarageTitle": "Ustaw swój samochód",
+    "emptyGarageSubtitle": "Zobacz części dopasowane do niego",
+    "allCars": "Wszystkie samochody",
+    "assistantBannerTitle": "Dobierz część bez zgadywania",
+    "assistantBannerBody": "Asystent wskaże produkt pasujący do Twojego auta. Szybciej niż przekopywanie katalogu.",
+    "assistantBannerAction": "Zapytaj asystenta",
+    "backToTop": "Wróć na górę"
+  },
+  "search": {
+    "title": "Szukaj",
+    "placeholder": "Szukaj części",
+    "filters": "Wybrane filtry",
+    "removeFilter": "Usuń filtr",
+    "empty": "W tej wersji nie ma wyników ani podpowiedzi."
+  },
+  "cart": {
+    "title": "Koszyk",
+    "emptyTitle": "Koszyk jest pusty.",
+    "emptyBody": "W tej wersji nie złożysz zamówienia.",
+    "add": "Dodaj do koszyka",
+    "increase": "Zwiększ liczbę",
+    "decrease": "Zmniejsz liczbę"
+  },
+  "garage": {
+    "title": "Twoje samochody",
+    "close": "Zamknij",
+    "allCars": "Wszystkie samochody",
+    "allCarsHint": "Nie personalizuj wyników dla mojego auta",
+    "addCar": "Dodaj samochód",
+    "addCarHint": "Pokażemy pasujące części",
+    "vinHint": "17 znaków, litery i cyfry, bez I, O i Q.",
+    "vinInvalid": "Tylko litery i cyfry, bez I, O i Q.",
+    "vinDuplicate": "To auto jest już zapisane.",
+    "add": "Dodaj",
+    "back": "Wróć",
+    "choose": "Wybierz",
+    "delete": "Usuń samochód",
+    "expand": "Pokaż szczegóły",
+    "collapse": "Ukryj szczegóły",
+    "deleteTitle": "Usunąć samochód?",
+    "cancel": "Anuluj",
+    "confirmDelete": "Usuń",
+    "addedToast": "Dodano {displayName} i ustawiono jako aktywne.",
+    "vinLine": "VIN: {vin}",
+    "engineType": "Rodzaj silnika",
+    "fuel": "Paliwo",
+    "displacement": "Pojemność",
+    "power": "Moc"
+  },
+  "article": {
+    "loading": "Wczytywanie",
+    "error": "Nie udało się wczytać artykułu.",
+    "retry": "Spróbuj ponownie"
+  },
+  "product": {
+    "articleNumber": "Numer artykułu",
+    "ean": "EAN",
+    "manufacturer": "Producent",
+    "internalNumber": "Numer wewnętrzny",
+    "condition": "Stan"
+  }
+}

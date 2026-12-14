@@ -8,8 +8,8 @@ import {
   User,
 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { pl } from '@/copy/pl';
 import { badgeCount } from '@/domain/cart';
+import { pl } from '@/services/i18n';
 import { useCartStore } from '@/state/cart-store';
 import { colors } from '@/theme/tokens';
 

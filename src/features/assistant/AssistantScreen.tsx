@@ -1,4 +1,4 @@
-import { pl } from '@/copy/pl';
+import { pl } from '@/services/i18n';
 import { Screen } from '@/components/ui/Screen';
 
 export function AssistantScreen() {

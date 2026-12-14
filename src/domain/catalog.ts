@@ -6,7 +6,7 @@ import type {
   Product,
   Selection,
 } from '@/domain/types';
-import { listCatalogs, readCatalog } from '@/mocks/catalogs';
+import { listCatalogs, readCatalog } from '@/services/api';
 
 const PRODUCT_PAGE_SIZE = 8;
 const PRODUCT_TOTAL = 36;
