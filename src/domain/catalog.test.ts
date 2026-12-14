@@ -10,39 +10,50 @@ import {
 } from './catalog';
 import type { Car } from './types';
 
-const brakeLabels = ['Wysokość', 'Długość', 'Strona zabudowy', 'Grubość'];
-
 describe('catalog contents', () => {
   const general = getCatalog('general');
   const bmw = getCatalog('bmw-3');
 
-  it('builds 36 products, 14 categories, and 8 article seeds', () => {
-    expect(general.products).toHaveLength(36);
-    expect(general.categories).toHaveLength(14);
+  it('builds 50 products, 12 categories, and 8 article seeds', () => {
+    expect(general.products).toHaveLength(50);
+    expect(general.categories).toHaveLength(12);
     expect(general.articles).toHaveLength(8);
   });
 
-  it('gives BMW its own first product, priced 3 above the general catalog', () => {
+  it('keeps the shop gross price and gives BMW its own product id', () => {
     expect(general.products[0].id).not.toBe(bmw.products[0].id);
-    expect(bmw.products[0].price).toBe(general.products[0].price + 3);
+    expect(general.products[0].price).toBe(133.7);
+    expect(bmw.products[0].price).toBe(general.products[0].price);
+    expect(general.products[0].manufacturer).toBe('MAXGEAR');
   });
 
-  it('gives every product three images', () => {
-    for (const product of general.products) {
-      expect(product.imageUrls).toHaveLength(3);
-    }
+  it('uses the shop photo for every frame of the sheet', () => {
+    const photo = 'https://static.pl.autofixer.com/products/1487126/0.webp';
+
+    expect(general.products[0].imageUrls).toEqual([photo, photo, photo]);
   });
 
-  it('uses brake-pad specs on the pads and different labels on the oil filter', () => {
+  it('lists caliper specs and different labels on the rear pads', () => {
+    const caliper = general.products.find(
+      (product) => product.articleNumber === '82-1026',
+    );
     const pads = general.products.find(
-      (product) => product.name === 'Klocki hamulcowe',
-    );
-    const oilFilter = general.products.find(
-      (product) => product.name === 'Filtr oleju',
+      (product) => product.articleNumber === 'P 85 020',
     );
 
-    expect(pads?.specs.map((spec) => spec.label)).toEqual(brakeLabels);
-    expect(oilFilter?.specs.map((spec) => spec.label)).not.toEqual(brakeLabels);
+    expect(caliper?.specs.map((spec) => spec.label)).toEqual([
+      'Średnica tłoka',
+      'Strona zabudowy',
+      'Typ tarczy hamulcowej',
+      'Typ zacisku hamulca',
+    ]);
+    expect(pads?.specs.map((spec) => spec.label)).toEqual([
+      'Szerokość',
+      'Wysokość',
+      'Styk ostrzegawczy o zużyciu',
+      'Grubość',
+      'System hamulcowy',
+    ]);
   });
 });
 
@@ -85,9 +96,19 @@ describe('catalog lookup', () => {
     expect(findProductById('missing')).toBeNull();
   });
 
-  it('finds shared category names', () => {
+  it('finds shared category names and the same icons in every catalog', () => {
+    const general = getCatalog('general');
+    const bmw = getCatalog('bmw-3');
+
     expect(findCategoryName('brakes')).toBe('Hamulce');
-    expect(findCategoryName('transmission')).toBe('Skrzynia biegów');
+    expect(findCategoryName('clutches')).toBe('Sprzęgła');
+    expect(findCategoryName('transmission')).toBeNull();
+    expect(bmw.categories.map((category) => category.id)).toEqual(
+      general.categories.map((category) => category.id),
+    );
+    expect(general.categories[0]?.imageUrl).toBe(
+      'https://static.pl.autofixer.com/icons/categories/hamulce-1.webp',
+    );
   });
 });
 
@@ -133,9 +154,9 @@ describe('article feed', () => {
 });
 
 describe('visible page counts', () => {
-  it('caps products at 36', () => {
+  it('caps products at 50', () => {
     expect(visibleProductCount(1)).toBe(8);
-    expect(visibleProductCount(5)).toBe(36);
+    expect(visibleProductCount(7)).toBe(50);
   });
 
   it('caps articles at 120', () => {

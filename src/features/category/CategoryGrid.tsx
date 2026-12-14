@@ -16,68 +16,15 @@ type CategoryGridProps = {
 
 export function CategoryGrid({ categories }: CategoryGridProps) {
   const [expanded, setExpanded] = useState(false);
-  const router = useRouter();
-  const selectCategory = useSearchStore((state) => state.selectCategory);
   const visible = expanded
     ? categories
     : categories.slice(0, INITIAL_VISIBLE_CATEGORIES);
 
-  const rows: Category[][] = [];
-  for (let index = 0; index < visible.length; index += 2) {
-    rows.push(visible.slice(index, index + 2));
-  }
-
   return (
     <View>
-      <View style={{ gap: tokens.space.x12 }}>
-        {rows.map((row) => (
-          <View
-            key={row.map((category) => category.id).join('-')}
-            style={{ flexDirection: 'row', gap: tokens.space.x12 }}
-          >
-            {row.map((category) => (
-              <Pressable
-                key={category.id}
-                accessibilityRole="button"
-                accessibilityLabel={category.name}
-                testID={`category-card-${category.id}`}
-                onPress={() => {
-                  selectCategory(category.id);
-                  router.navigate('/search');
-                }}
-                style={{
-                  flex: 1,
-                  borderRadius: tokens.radius.card,
-                  backgroundColor: tokens.colors.surface,
-                  overflow: 'hidden',
-                }}
-              >
-                <Image
-                  source={{ uri: category.imageUrl }}
-                  contentFit="cover"
-                  accessible={false}
-                  style={{
-                    height: 96,
-                    width: '100%',
-                    backgroundColor: tokens.colors.imageBackdrop,
-                  }}
-                />
-                <Text
-                  numberOfLines={2}
-                  style={[
-                    tokens.type.cardTitle,
-                    {
-                      color: tokens.colors.navy,
-                      padding: 10,
-                    },
-                  ]}
-                >
-                  {category.name}
-                </Text>
-              </Pressable>
-            ))}
-            {row.length === 1 ? <View style={{ flex: 1 }} /> : null}
-          </View>
+      <View style={{ gap: tokens.space.x8 }}>
+        {visible.map((category) => (
+          <CategoryTile key={category.id} category={category} />
         ))}
       </View>
       <View style={{ marginTop: tokens.space.x16 }}>
@@ -90,5 +37,59 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
         />
       </View>
     </View>
+  );
+}
+
+function CategoryTile({ category }: { category: Category }) {
+  const router = useRouter();
+  const selectCategory = useSearchStore((state) => state.selectCategory);
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={category.name}
+      testID={`category-card-${category.id}`}
+      onPress={() => {
+        selectCategory(category.id);
+        router.navigate('/search');
+      }}
+      style={({ pressed }) => ({
+        minHeight: 72,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: tokens.space.x12,
+        padding: tokens.space.x12,
+        borderWidth: 1,
+        borderColor: tokens.colors.borderLight,
+        borderRadius: tokens.radius.card,
+        backgroundColor: pressed ? tokens.colors.tint : tokens.colors.surface,
+      })}
+    >
+      <View
+        style={{
+          width: 56,
+          height: 56,
+          borderRadius: tokens.radius.control,
+          backgroundColor: tokens.colors.imageBackdrop,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Image
+          source={{ uri: category.imageUrl }}
+          recyclingKey={category.id}
+          contentFit="contain"
+          contentPosition="center"
+          accessible={false}
+          style={{ width: 40, height: 40 }}
+        />
+      </View>
+      <Text
+        numberOfLines={2}
+        style={[tokens.type.cardTitle, { flex: 1, color: tokens.colors.navy }]}
+      >
+        {category.name}
+      </Text>
+    </Pressable>
   );
 }

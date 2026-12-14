@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
+import { Sparkles } from 'lucide-react-native';
 import { KeyboardController } from 'react-native-keyboard-controller';
 import Animated, {
   runOnJS,
   useAnimatedScrollHandler,
   useSharedValue,
 } from 'react-native-reanimated';
-import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { CatalogSkeleton } from '@/components/catalog/CatalogSkeleton';
 import {
   getArticleFeed,
@@ -36,7 +36,7 @@ import { useSheetStore } from '@/state/sheet-store';
 import * as tokens from '@/theme/tokens';
 
 const ASSISTANT_BANNER_IMAGE =
-  'https://picsum.photos/seed/autofixer-assistant/960/540';
+  'https://www.foodengineeringmag.com/ext/resources/Issues/2024/12-December/1224FE_AI_Img1.webp';
 const INITIAL_PRODUCT_ROW_HEIGHT = 332;
 const ARTICLE_LOAD_DISTANCE = 720;
 
@@ -352,66 +352,58 @@ function AssistantBanner() {
   };
 
   return (
-    <View
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${pl.home.assistantBannerTitle}. ${pl.home.assistantBannerBody}`}
+      testID="assistant-banner"
+      onPress={openAssistant}
       style={{
         marginTop: tokens.space.x24,
-        borderRadius: tokens.radius.card,
-        backgroundColor: tokens.colors.surface,
+        borderRadius: tokens.radius.sheet,
         overflow: 'hidden',
+        backgroundColor: tokens.colors.navy,
       }}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${pl.home.assistantBannerTitle}. ${pl.home.assistantBannerBody}`}
-        testID="assistant-banner"
-        onPress={openAssistant}
-      >
-        <Image
-          source={{ uri: ASSISTANT_BANNER_IMAGE }}
-          contentFit="cover"
-          accessible={false}
-          style={{
-            width: '100%',
-            aspectRatio: 16 / 9,
-            backgroundColor: tokens.colors.imageBackdrop,
-          }}
-        />
-        <View
-          style={{
-            paddingHorizontal: tokens.space.x16,
-            paddingTop: tokens.space.x16,
-          }}
-        >
-          <Text
-            style={[tokens.type.sectionTitle, { color: tokens.colors.navy }]}
-          >
-            {pl.home.assistantBannerTitle}
-          </Text>
-          <Text
-            style={[
-              tokens.type.body,
-              {
-                color: tokens.colors.textSecondary,
-                marginTop: tokens.space.x8,
-              },
-            ]}
-          >
-            {pl.home.assistantBannerBody}
-          </Text>
-        </View>
-      </Pressable>
+      <Image
+        source={{ uri: ASSISTANT_BANNER_IMAGE }}
+        contentFit="cover"
+        contentPosition="center"
+        accessible={false}
+        style={{ width: '100%', height: 210 }}
+      />
+      <View style={{ height: 3, backgroundColor: tokens.colors.orange }} />
       <View
         style={{
           paddingHorizontal: tokens.space.x16,
           paddingTop: tokens.space.x16,
           paddingBottom: tokens.space.x16,
+          gap: tokens.space.x8,
         }}
       >
-        <PrimaryButton
-          label={pl.home.assistantBannerAction}
-          onPress={openAssistant}
-        />
+        <Text
+          style={[tokens.type.sectionTitle, { color: tokens.colors.surface }]}
+        >
+          {pl.home.assistantBannerTitle}
+        </Text>
+        <Text
+          style={[tokens.type.caption, { color: tokens.colors.textOnNavy }]}
+        >
+          {pl.home.assistantBannerBody}
+        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: tokens.space.x8,
+            marginTop: tokens.space.x4,
+          }}
+        >
+          <Sparkles color={tokens.colors.orange} size={18} />
+          <Text style={[tokens.type.button, { color: tokens.colors.orange }]}>
+            {pl.home.assistantBannerAction}
+          </Text>
+        </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
