@@ -4,8 +4,8 @@
 
 - Branch: `feat/04-articles-and-demo`
 - Branch bazowy: `feature/autofixer-mvp`
-- Commity: `4541239 feat(articles): add WebView sheet, article window and back to top`, `860d03c feat(articles): polish sheet chrome, FAB and article titles`, plus commit handoff/README na tym branchu
-- PR: brak
+- Commity: `4541239 feat(articles): add WebView sheet, article window and back to top`, `860d03c feat(articles): polish sheet chrome, FAB and article titles`, `737368b docs(handoff): record articles and demo verification`
+- PR: https://github.com/wiktorkaplan/autofixer-app/pull/5
 - Status PR: open
 - SHA merge commita: brak
 
