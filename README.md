@@ -1,6 +1,6 @@
-# Autofixer
+# Expo app
 
-Demo apka (bez konta i backendu).
+Demo apka dla sklepu (bez konta i backendu).
 
 Wymagany jest **Node.js**.
 
