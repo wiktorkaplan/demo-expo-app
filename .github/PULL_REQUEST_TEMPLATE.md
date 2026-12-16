@@ -22,13 +22,13 @@
 
 <!-- Wpisz PASS, FAIL albo N/A. N/A dla Expo MCP tylko, gdy PR nie zmienia UI. N/A dla testów tylko w etapie 0, zanim istnieje npm test. Nie wpisuj PASS bez uruchomionej komendy i kodu 0. -->
 
-| Check | Status |
-| --- | --- |
-| ESLint | |
-| Prettier | |
-| TypeScript | |
-| Tests | |
-| Expo MCP UI verification | |
+| Check                    | Status |
+| ------------------------ | ------ |
+| ESLint                   |        |
+| Prettier                 |        |
+| TypeScript               |        |
+| Tests                    |        |
+| Expo MCP UI verification |        |
 
 ## Known Issues
 

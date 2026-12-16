@@ -37,12 +37,12 @@ Pola Git wypełnij wynikiem poleceń z tego repozytorium. Gdy PR nie powstał, l
 
 {Komendy, kod wyjścia i wynik. Oddziel „przeszło” od „nie uruchamiałem”. Nie pisz PASS, jeśli komenda nie poszła albo kod wyjścia nie był 0.}
 
-| Check | Status |
-| --- | --- |
-| ESLint | PASS / FAIL |
-| Prettier | PASS / FAIL |
-| TypeScript | PASS / FAIL |
-| Tests | PASS / FAIL |
+| Check                    | Status            |
+| ------------------------ | ----------------- |
+| ESLint                   | PASS / FAIL       |
+| Prettier                 | PASS / FAIL       |
+| TypeScript               | PASS / FAIL       |
+| Tests                    | PASS / FAIL       |
 | Expo MCP UI verification | PASS / FAIL / N/A |
 
 {Dla UI dopisz, który ekran był na iOS Simulatorze, jakie testID zostały stuknięte i co widać na screenshocie. Jeśli symulator albo lokalne narzędzia MCP nie działały, status to FAIL i jest opis blokady. Nie wpisuj PASS z oględzin kodu.}
