@@ -64,7 +64,7 @@ export function ToastHost() {
           position: 'absolute',
           left: tokens.space.x16,
           right: tokens.space.x16,
-          bottom: insets.bottom + 56 + tokens.space.x16,
+          bottom: insets.bottom + 49 + tokens.space.x16,
           zIndex: 20,
           flexDirection: 'row',
           alignItems: 'center',

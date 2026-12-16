@@ -1,5 +1,9 @@
+import { useEffect } from 'react';
+import { Platform, Text } from 'react-native';
 import { Tabs, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { NavigationBar } from 'expo-navigation-bar';
+import * as SystemUI from 'expo-system-ui';
 import {
   House,
   Search,
@@ -7,8 +11,6 @@ import {
   Sparkles,
   User,
 } from 'lucide-react-native';
-import { Text } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { badgeCount } from '@/domain/cart';
 import { GarageDrawer } from '@/features/garage/GarageDrawer';
 import { emitHomeTabPress } from '@/features/home/home-tab-press';
@@ -18,16 +20,23 @@ import { useGarageUiStore } from '@/state/garage-ui-store';
 import { colors } from '@/theme/tokens';
 
 export default function TabsLayout() {
-  const insets = useSafeAreaInsets();
   const pathname = usePathname();
   const lines = useCartStore((state) => state.lines);
   const count = badgeCount(lines);
   const drawerOpen = useGarageUiStore((state) => state.drawerOpen);
-  const statusBarStyle = drawerOpen || pathname !== '/' ? 'dark' : 'light';
+  // Light status icons only on the navy Home chrome; every other surface is light.
+  const onHome = !drawerOpen && (pathname === '/' || pathname === '/index');
+  const statusBarStyle = onHome ? 'light' : 'dark';
+  const rootBackground = onHome ? colors.navy : colors.canvas;
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(rootBackground);
+  }, [rootBackground]);
 
   return (
     <>
       <StatusBar style={statusBarStyle} />
+      {Platform.OS === 'android' ? <NavigationBar style="dark" /> : null}
       <GarageDrawer>
         <Tabs
           screenOptions={{
@@ -46,11 +55,12 @@ export default function TabsLayout() {
                 {children}
               </Text>
             ),
+            // Do not set height/paddingBottom — BottomTabBar already applies
+            // safe-area insets once. Extra padding doubles the Android gap.
             tabBarStyle: {
-              height: 56 + insets.bottom,
-              paddingBottom: insets.bottom,
               backgroundColor: colors.surface,
               borderTopColor: colors.line,
+              elevation: 0,
             },
             tabBarBadgeStyle: {
               backgroundColor: colors.orange,

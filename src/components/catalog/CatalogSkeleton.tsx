@@ -20,6 +20,8 @@ export function CatalogSkeleton({ paddingTop }: CatalogSkeletonProps) {
     <View
       accessibilityRole="progressbar"
       style={{
+        flex: 1,
+        backgroundColor: tokens.colors.canvas,
         paddingTop,
         paddingHorizontal: tokens.space.x16,
         paddingBottom: tokens.space.x24,

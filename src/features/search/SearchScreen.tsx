@@ -1,5 +1,12 @@
 import { useCallback, useRef, type ComponentRef } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import {
+  Keyboard,
+  Platform,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { X } from 'lucide-react-native';
 import {
@@ -20,18 +27,39 @@ export function SearchScreen() {
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const categoryName = categoryId ? findCategoryName(categoryId) : null;
   const dismissKeyboard = () => {
+    Keyboard.dismiss();
     void KeyboardController.dismiss();
   };
 
   useFocusEffect(
     useCallback(() => {
       const search = useSearchStore.getState();
-      if (!search.shouldFocusQuery) {
-        return;
+      const timers: ReturnType<typeof setTimeout>[] = [];
+
+      if (search.shouldFocusQuery) {
+        search.consumeFocus();
+
+        const focusSearchInput = () => {
+          inputRef.current?.focus();
+        };
+
+        // Android tab transitions often drop the first focus() before the
+        // destination screen is interactive — retry briefly.
+        focusSearchInput();
+        if (Platform.OS === 'android') {
+          timers.push(setTimeout(focusSearchInput, 32));
+          timers.push(setTimeout(focusSearchInput, 120));
+        }
       }
 
-      inputRef.current?.focus();
-      search.consumeFocus();
+      return () => {
+        for (const timer of timers) {
+          clearTimeout(timer);
+        }
+        inputRef.current?.blur();
+        Keyboard.dismiss();
+        void KeyboardController.dismiss();
+      };
     }, []),
   );
 

@@ -16,14 +16,22 @@ import { colors } from '@/theme/tokens';
 
 export default function RootLayout() {
   useEffect(() => {
+    // Edge-to-edge is the Android default on this RN/Expo version;
+    // StatusBar.setTranslucent no longer exists.
     void SystemUI.setBackgroundColorAsync(colors.canvas);
   }, []);
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <KeyboardProvider>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.canvas }}>
+      {/* Expo 58 Android is edge-to-edge; without these flags KeyboardProvider
+          reports wrong insets and leaves a white status gap + gray nav strip. */}
+      <KeyboardProvider
+        statusBarTranslucent
+        navigationBarTranslucent
+        preserveEdgeToEdge
+      >
         <BottomSheetModalProvider>
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, backgroundColor: colors.canvas }}>
             <Stack screenOptions={{ headerShown: false }} />
             <ToastHost />
             <ProductSheet />

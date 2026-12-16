@@ -229,6 +229,7 @@ function HomeContent({
       onTouchEnd={() => {
         void KeyboardController.dismiss();
       }}
+      style={{ flex: 1, backgroundColor: tokens.colors.canvas }}
       contentContainerStyle={{
         paddingTop,
         paddingBottom: tokens.space.x24,

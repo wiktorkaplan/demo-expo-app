@@ -1,12 +1,7 @@
-import { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Platform, ScrollView, Text, TextInput, View } from 'react-native';
+import { useKeyboardState } from 'react-native-keyboard-controller';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ChevronLeft } from 'lucide-react-native';
 import { IconButton } from '@/components/ui/IconButton';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
@@ -19,8 +14,15 @@ import { useGarageUiStore } from '@/state/garage-ui-store';
 import { useToastStore } from '@/state/toast-store';
 import * as tokens from '@/theme/tokens';
 
+const VIN_FOCUS_DELAY_MS = 280;
+
 export function VinForm() {
   const [value, setValue] = useState('');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const insets = useSafeAreaInsets();
+  const keyboardHeight = useKeyboardState((state) =>
+    state.isVisible ? state.height : 0,
+  );
   const cars = useGarageStore((state) => state.cars);
   const addCar = useGarageStore((state) => state.addCar);
   const showList = useGarageUiStore((state) => state.showList);
@@ -39,6 +41,23 @@ export function VinForm() {
       : inputState.status === 'duplicate'
         ? pl.garage.vinDuplicate
         : pl.garage.vinHint;
+  // Parent panel already pads insets.bottom. On Android edge-to-edge the IME
+  // overlap from keyboard-controller is the lift we need; subtracting the
+  // bottom inset under-lifts and leaves the button under the keyboard.
+  const keyboardLift =
+    Platform.OS === 'android'
+      ? keyboardHeight
+      : Math.max(0, keyboardHeight - insets.bottom);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, VIN_FOCUS_DELAY_MS);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, []);
 
   function submitVin() {
     const result = addCar(value);
@@ -52,10 +71,7 @@ export function VinForm() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <View style={{ flex: 1 }}>
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"
@@ -97,6 +113,7 @@ export function VinForm() {
           {pl.garage.vinLabel}
         </Text>
         <TextInput
+          ref={inputRef}
           testID="vin-input"
           accessibilityLabel={pl.garage.vinLabel}
           value={value}
@@ -138,14 +155,20 @@ export function VinForm() {
         >
           {message}
         </Text>
-        <View style={{ flexGrow: 1 }} />
+      </ScrollView>
+      <View
+        style={{
+          paddingTop: tokens.space.x8,
+          paddingBottom: keyboardLift,
+        }}
+      >
         <PrimaryButton
           testID="vin-submit"
           label={pl.garage.add}
           disabled={inputState.status !== 'valid'}
           onPress={submitVin}
         />
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </View>
+    </View>
   );
 }

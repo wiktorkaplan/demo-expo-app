@@ -28,7 +28,7 @@ export function GarageDrawer(props: { children: ReactNode }) {
       overlayStyle={{ backgroundColor: tokens.colors.scrim }}
       overlayAccessibilityLabel={pl.garage.close}
       renderDrawerContent={() => <GaragePanel />}
-      style={{ flex: 1 }}
+      style={{ flex: 1, backgroundColor: tokens.colors.canvas }}
     >
       {props.children}
     </Drawer>

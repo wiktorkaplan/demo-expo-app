@@ -1,7 +1,15 @@
-import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useCallback, useRef, useState, type ComponentRef } from 'react';
+import {
+  Keyboard,
+  Platform,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Car, ChevronRight } from 'lucide-react-native';
+import { KeyboardController } from 'react-native-keyboard-controller';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AutofixerLogo } from '@/components/brand/AutofixerLogo';
@@ -16,10 +24,15 @@ type HomeHeaderProps = {
   onHeight: (height: number) => void;
 };
 
+const IS_ANDROID = Platform.OS === 'android';
+
 export function HomeHeader({ animatedStyle, onHeight }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [draft, setDraft] = useState('');
+  const [searchEditable, setSearchEditable] = useState(true);
+  const searchInputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const handoffStartedRef = useRef(false);
   const hasHydrated = useGarageStore((state) => state.hasHydrated);
   const cars = useGarageStore((state) => state.cars);
   const selection = useGarageStore((state) => state.selection);
@@ -31,6 +44,40 @@ export function HomeHeader({ animatedStyle, onHeight }: HomeHeaderProps) {
       : undefined;
   const showGarageControl = hasHydrated && cars.length > 0;
   const showEmptyBanner = hasHydrated && cars.length === 0;
+
+  const goToSearch = useCallback(
+    (query: string) => {
+      typeOnHome(query);
+
+      if (handoffStartedRef.current) {
+        return;
+      }
+
+      handoffStartedRef.current = true;
+      router.navigate('/search');
+    },
+    [router, typeOnHome],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      handoffStartedRef.current = false;
+      setDraft('');
+      // Returning from Search: force-drop focus so the keyboard cannot stick.
+      setSearchEditable(false);
+      searchInputRef.current?.blur();
+      Keyboard.dismiss();
+      void KeyboardController.dismiss();
+
+      const frame = requestAnimationFrame(() => {
+        setSearchEditable(true);
+      });
+
+      return () => {
+        cancelAnimationFrame(frame);
+      };
+    }, []),
+  );
 
   return (
     <Animated.View
@@ -46,7 +93,8 @@ export function HomeHeader({ animatedStyle, onHeight }: HomeHeaderProps) {
           right: 0,
           zIndex: 2,
           backgroundColor: tokens.colors.navy,
-          paddingTop: insets.top,
+          paddingTop:
+            insets.top + (Platform.OS === 'android' ? tokens.space.x8 : 0),
           paddingHorizontal: tokens.space.x16,
           paddingBottom: tokens.space.x16,
         },
@@ -187,22 +235,41 @@ export function HomeHeader({ animatedStyle, onHeight }: HomeHeaderProps) {
         </Pressable>
       ) : null}
       <TextInput
+        ref={searchInputRef}
         testID="home-search-input"
         accessibilityRole="search"
         accessibilityLabel={pl.home.searchPlaceholder}
         value={draft}
+        editable={searchEditable}
+        // Android cannot keep the keyboard alive across a tab switch, so open
+        // Search on press instead of starting the IME on Home.
+        showSoftInputOnFocus={!IS_ANDROID && searchEditable}
+        caretHidden={IS_ANDROID}
         placeholder={pl.home.searchPlaceholder}
         placeholderTextColor={tokens.colors.textOnNavySoft}
         autoCapitalize="none"
         autoCorrect={false}
+        onPressIn={() => {
+          if (IS_ANDROID && searchEditable) {
+            goToSearch('');
+          }
+        }}
         onChangeText={(value) => {
-          if (value.length === 0) {
+          if (IS_ANDROID) {
             return;
           }
 
-          typeOnHome(value);
-          setDraft('');
-          router.navigate('/search');
+          if (value.length === 0) {
+            if (!handoffStartedRef.current) {
+              setDraft('');
+            }
+            return;
+          }
+
+          // iOS: keep the full draft while navigating so fast keystrokes are
+          // not dropped when the controlled value was cleared mid-handoff.
+          setDraft(value);
+          goToSearch(value);
         }}
         style={{
           height: 44,
