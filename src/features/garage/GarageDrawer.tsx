@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { useWindowDimensions } from 'react-native';
+import { usePathname } from 'expo-router';
 import { Drawer } from 'react-native-drawer-layout';
 import { GaragePanel } from '@/features/garage/GaragePanel';
 import { pl } from '@/services/i18n';
@@ -11,6 +12,12 @@ export function GarageDrawer(props: { children: ReactNode }) {
   const openDrawer = useGarageUiStore((state) => state.openDrawer);
   const closeDrawer = useGarageUiStore((state) => state.closeDrawer);
   const { width: windowWidth } = useWindowDimensions();
+  const pathname = usePathname();
+  const onHomeTab = pathname === '/' || pathname === '/index';
+  // Match Home's navy chrome; other tabs stay on canvas.
+  const shellBackground = onHomeTab
+    ? tokens.colors.navy
+    : tokens.colors.canvas;
 
   return (
     <Drawer
@@ -28,7 +35,7 @@ export function GarageDrawer(props: { children: ReactNode }) {
       overlayStyle={{ backgroundColor: tokens.colors.scrim }}
       overlayAccessibilityLabel={pl.garage.close}
       renderDrawerContent={() => <GaragePanel />}
-      style={{ flex: 1, backgroundColor: tokens.colors.canvas }}
+      style={{ flex: 1, backgroundColor: shellBackground }}
     >
       {props.children}
     </Drawer>

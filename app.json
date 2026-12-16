@@ -9,9 +9,11 @@
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFFFFF",
     "ios": {
+      "bundleIdentifier": "com.autofixer.app",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.autofixer.app",
       "backgroundColor": "#FFFFFF",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",

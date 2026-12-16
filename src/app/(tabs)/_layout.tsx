@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Platform, Text } from 'react-native';
-import { Tabs, usePathname } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { Tabs, useNavigation, usePathname } from 'expo-router';
+import { StatusBar, setStatusBarStyle } from 'expo-status-bar';
 import { NavigationBar } from 'expo-navigation-bar';
 import * as SystemUI from 'expo-system-ui';
 import {
@@ -20,18 +20,27 @@ import { useGarageUiStore } from '@/state/garage-ui-store';
 import { colors } from '@/theme/tokens';
 
 export default function TabsLayout() {
+  const navigation = useNavigation();
   const pathname = usePathname();
   const lines = useCartStore((state) => state.lines);
   const count = badgeCount(lines);
   const drawerOpen = useGarageUiStore((state) => state.drawerOpen);
   // Light status icons only on the navy Home chrome; every other surface is light.
-  const onHome = !drawerOpen && (pathname === '/' || pathname === '/index');
+  const onHome =
+    !drawerOpen && (pathname === '/' || pathname === '/index');
   const statusBarStyle = onHome ? 'light' : 'dark';
   const rootBackground = onHome ? colors.navy : colors.canvas;
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(rootBackground);
   }, [rootBackground]);
+
+  // iOS prefers the native-stack screen's statusBarStyle over <StatusBar />.
+  useLayoutEffect(() => {
+    setStatusBarStyle(statusBarStyle);
+    navigation.setOptions({ statusBarStyle });
+    navigation.getParent()?.setOptions({ statusBarStyle });
+  }, [navigation, statusBarStyle]);
 
   return (
     <>
