@@ -1,6 +1,6 @@
 # Autofixer
 
-Demo sklepu Autofixer (bez konta i backendu).
+Demo apka (bez konta i backendu).
 
 Wymagany jest **Node.js**.
 
