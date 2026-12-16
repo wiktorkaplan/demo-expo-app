@@ -71,7 +71,11 @@
   "article": {
     "loading": "Wczytywanie",
     "error": "Nie udało się wczytać artykułu.",
-    "retry": "Spróbuj ponownie"
+    "retry": "Spróbuj ponownie",
+    "close": "Zamknij",
+    "externalSource": "Źródło zewnętrzne",
+    "openInBrowser": "Otwórz w przeglądarce",
+    "cancel": "Anuluj"
   },
   "product": {
     "articleNumber": "Numer artykułu",

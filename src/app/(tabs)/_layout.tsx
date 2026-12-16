@@ -11,6 +11,7 @@ import { Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { badgeCount } from '@/domain/cart';
 import { GarageDrawer } from '@/features/garage/GarageDrawer';
+import { emitHomeTabPress } from '@/features/home/home-tab-press';
 import { pl } from '@/services/i18n';
 import { useCartStore } from '@/state/cart-store';
 import { useGarageUiStore } from '@/state/garage-ui-store';
@@ -70,6 +71,15 @@ export default function TabsLayout() {
                 />
               ),
             }}
+            listeners={({ navigation }) => ({
+              tabPress: () => {
+                const state = navigation.getState();
+                const activeRoute = state.routes[state.index];
+                if (activeRoute?.name === 'index') {
+                  emitHomeTabPress();
+                }
+              },
+            })}
           />
           <Tabs.Screen
             name="search"

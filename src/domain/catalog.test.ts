@@ -126,8 +126,11 @@ describe('article feed', () => {
     expect(feed.slice(1).some((item) => item.id === feed[0].id)).toBe(true);
   });
 
-  it('names the first BMW article after the car', () => {
-    expect(getArticleFeed('bmw-3')[0].title).toContain('BMW Seria 3');
+  it('keeps article titles free of the selected car name', () => {
+    expect(getArticleFeed('bmw-3')[0].title).toBe(
+      'Jak rozpoznać zużyte klocki',
+    );
+    expect(getArticleFeed('bmw-3')[0].title).not.toContain('BMW');
   });
 
   it('keeps local html on the first six seeds and Wikipedia on the last two', () => {

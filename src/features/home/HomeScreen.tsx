@@ -1,25 +1,26 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { Sparkles } from 'lucide-react-native';
+import { ArrowUp, Sparkles } from 'lucide-react-native';
 import { KeyboardController } from 'react-native-keyboard-controller';
 import Animated, {
   runOnJS,
+  runOnUI,
+  scrollTo,
+  useAnimatedRef,
   useAnimatedScrollHandler,
-  useSharedValue,
+  type AnimatedRef,
 } from 'react-native-reanimated';
 import { CatalogSkeleton } from '@/components/catalog/CatalogSkeleton';
-import {
-  getArticleFeed,
-  visibleArticleCount,
-  visibleProductCount,
-} from '@/domain/catalog';
+import { visibleProductCount } from '@/domain/catalog';
 import type { Catalog, Product } from '@/domain/types';
 import { ArticleList } from '@/features/article/ArticleList';
+import { useArticleWindow } from '@/features/article/use-article-window';
 import { CategoryGrid } from '@/features/category/CategoryGrid';
 import { HomeFrame } from '@/features/home/HomeFrame';
 import { HomeHeader } from '@/features/home/HomeHeader';
+import { subscribeHomeTabPress } from '@/features/home/home-tab-press';
 import {
   isBottomOverscroll,
   keepHeaderHidden,
@@ -30,66 +31,139 @@ import {
 } from '@/features/home/use-collapsing-header';
 import { useDisplayedCatalog } from '@/features/home/use-displayed-catalog';
 import { ProductCard } from '@/features/product/ProductCard';
+import { useReduceMotion } from '@/hooks/use-reduce-motion';
 import { pl } from '@/services/i18n';
 import { useCartStore } from '@/state/cart-store';
 import { useSheetStore } from '@/state/sheet-store';
+import { useToastStore } from '@/state/toast-store';
 import * as tokens from '@/theme/tokens';
 
 const ASSISTANT_BANNER_IMAGE =
   'https://www.foodengineeringmag.com/ext/resources/Issues/2024/12-December/1224FE_AI_Img1.webp';
 const INITIAL_PRODUCT_ROW_HEIGHT = 332;
-const ARTICLE_LOAD_DISTANCE = 720;
-
-const MAX_ARTICLE_PAGES = (() => {
-  let pages = 1;
-  while (visibleArticleCount(pages + 1) > visibleArticleCount(pages)) {
-    pages += 1;
-  }
-  return pages;
-})();
-
-function requestNextArticlePage(
-  distanceFromEnd: number,
-  contentHeight: number,
-  loadedPages: { value: number },
-  contentHeightAtLoad: { value: number },
-  publishPage: (page: number) => void,
-): void {
-  'worklet';
-  if (
-    distanceFromEnd >= ARTICLE_LOAD_DISTANCE ||
-    loadedPages.value >= MAX_ARTICLE_PAGES ||
-    contentHeight === contentHeightAtLoad.value
-  ) {
-    return;
-  }
-
-  contentHeightAtLoad.value = contentHeight;
-  loadedPages.value += 1;
-  runOnJS(publishPage)(loadedPages.value);
-}
+const BACK_TO_TOP_SIZE = 56;
 
 export function HomeScreen() {
   const catalog = useDisplayedCatalog();
   const [headerHeight, setHeaderHeight] = useState(0);
   const collapsingHeader = useCollapsingHeader(headerHeight);
-  const [articlePages, setArticlePages] = useState(1);
-  const loadedArticlePages = useSharedValue(1);
-  const articleLoadContentHeight = useSharedValue(0);
-  const catalogKey = catalog.status === 'ready' ? catalog.catalog.id : '';
-  const [articleCatalogKey, setArticleCatalogKey] = useState(catalogKey);
+  const scrollRef = useAnimatedRef<Animated.ScrollView>();
+  const [articlesY, setArticlesY] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
+  const toastMessage = useToastStore((state) => state.message);
+  const reduceMotion = useReduceMotion();
 
-  if (articleCatalogKey !== catalogKey) {
-    setArticleCatalogKey(catalogKey);
-    setArticlePages(1);
-  }
+  const showBackToTop =
+    toastMessage == null && articlesY > 0 && scrollY > articlesY;
+
+  const scrollHomeToTop = () => {
+    const animated = !reduceMotion;
+    runOnUI(() => {
+      'worklet';
+      scrollTo(scrollRef, 0, 0, animated);
+      revealHeader(
+        collapsingHeader.translateY,
+        collapsingHeader.buffer,
+        collapsingHeader.lastOffsetY,
+      );
+    })();
+    setScrollY(0);
+  };
 
   useEffect(() => {
-    loadedArticlePages.value = articlePages;
-    if (articlePages === 1) {
-      articleLoadContentHeight.value = 0;
-    }
-  }, [articleLoadContentHeight, articlePages, loadedArticlePages]);
+    return subscribeHomeTabPress(() => {
+      const animated = !reduceMotion;
+      runOnUI(() => {
+        'worklet';
+        scrollTo(scrollRef, 0, 0, animated);
+        revealHeader(
+          collapsingHeader.translateY,
+          collapsingHeader.buffer,
+          collapsingHeader.lastOffsetY,
+        );
+      })();
+      setScrollY(0);
+    });
+  }, [
+    collapsingHeader.buffer,
+    collapsingHeader.lastOffsetY,
+    collapsingHeader.translateY,
+    reduceMotion,
+    scrollRef,
+  ]);
+
+  return (
+    <HomeFrame>
+      <HomeHeader
+        animatedStyle={collapsingHeader.style}
+        onHeight={(height) => {
+          setHeaderHeight((current) => (current === height ? current : height));
+        }}
+      />
+      {headerHeight === 0 ? null : catalog.status === 'loading' ? (
+        <CatalogSkeleton paddingTop={headerHeight + tokens.space.x24} />
+      ) : (
+        <HomeContent
+          catalog={catalog.catalog}
+          paddingTop={headerHeight + tokens.space.x24}
+          collapsingHeader={collapsingHeader}
+          scrollRef={scrollRef}
+          onArticlesY={setArticlesY}
+          onScrollY={setScrollY}
+        />
+      )}
+      {showBackToTop ? (
+        <View
+          pointerEvents="box-none"
+          style={{
+            position: 'absolute',
+            right: tokens.space.x16,
+            // HomeFrame already ends above the tab bar, so only nudge from that edge.
+            bottom: tokens.space.x16,
+          }}
+        >
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={pl.home.backToTop}
+            testID="back-to-top"
+            onPress={scrollHomeToTop}
+            style={({ pressed }) => ({
+              width: BACK_TO_TOP_SIZE,
+              height: BACK_TO_TOP_SIZE,
+              borderRadius: tokens.radius.control,
+              borderWidth: 1.5,
+              borderColor: tokens.colors.borderLight,
+              backgroundColor: 'rgba(255, 255, 255, 0.88)',
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: pressed ? 0.7 : 1,
+            })}
+          >
+            <ArrowUp color={tokens.colors.navy} size={22} />
+          </Pressable>
+        </View>
+      ) : null}
+    </HomeFrame>
+  );
+}
+
+function HomeContent({
+  catalog,
+  paddingTop,
+  collapsingHeader,
+  scrollRef,
+  onArticlesY,
+  onScrollY,
+}: {
+  catalog: Catalog;
+  paddingTop: number;
+  collapsingHeader: ReturnType<typeof useCollapsingHeader>;
+  scrollRef: AnimatedRef<Animated.ScrollView>;
+  onArticlesY: (y: number) => void;
+  onScrollY: (y: number) => void;
+}) {
+  const openArticle = useSheetStore((state) => state.openArticle);
+  const { articles, appendIfNearEnd } = useArticleWindow(catalog.id);
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
@@ -103,13 +177,11 @@ export function HomeScreen() {
         collapsingHeader.headerHeightSv,
       );
 
-      requestNextArticlePage(
+      runOnJS(onScrollY)(event.contentOffset.y);
+      runOnJS(appendIfNearEnd)(
         event.contentSize.height -
           (event.contentOffset.y + event.layoutMeasurement.height),
         event.contentSize.height,
-        loadedArticlePages,
-        articleLoadContentHeight,
-        setArticlePages,
       );
     },
     onEndDrag: (event) => {
@@ -148,48 +220,9 @@ export function HomeScreen() {
   });
 
   return (
-    <HomeFrame>
-      <HomeHeader
-        animatedStyle={collapsingHeader.style}
-        onHeight={(height) => {
-          setHeaderHeight((current) => (current === height ? current : height));
-        }}
-      />
-      {headerHeight === 0 ? null : catalog.status === 'loading' ? (
-        <CatalogSkeleton paddingTop={headerHeight + tokens.space.x24} />
-      ) : (
-        <HomeContent
-          catalog={catalog.catalog}
-          paddingTop={headerHeight + tokens.space.x24}
-          articlePages={articlePages}
-          onScroll={scrollHandler}
-        />
-      )}
-    </HomeFrame>
-  );
-}
-
-function HomeContent({
-  catalog,
-  paddingTop,
-  articlePages,
-  onScroll,
-}: {
-  catalog: Catalog;
-  paddingTop: number;
-  articlePages: number;
-  onScroll: ReturnType<typeof useAnimatedScrollHandler>;
-}) {
-  const openArticle = useSheetStore((state) => state.openArticle);
-  const articles = useMemo(
-    () =>
-      getArticleFeed(catalog.id).slice(0, visibleArticleCount(articlePages)),
-    [articlePages, catalog.id],
-  );
-
-  return (
     <Animated.ScrollView
-      onScroll={onScroll}
+      ref={scrollRef}
+      onScroll={scrollHandler}
       scrollEventThrottle={16}
       keyboardDismissMode="on-drag"
       keyboardShouldPersistTaps="handled"
@@ -235,6 +268,9 @@ function HomeContent({
         <AssistantBanner />
       </View>
       <View
+        onLayout={(event) => {
+          onArticlesY(event.nativeEvent.layout.y);
+        }}
         style={{
           marginTop: tokens.space.x24,
           paddingHorizontal: tokens.space.x16,
